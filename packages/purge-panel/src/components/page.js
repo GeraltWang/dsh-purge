@@ -5,6 +5,7 @@ import { h, useState, useCallback } from "../shared/react.js";
 import { PURGE_CSS, NATIVE_CSS, PAGE_CSS } from "../styles/index.js";
 import { compatibilityLevelText, useT } from "../shared/locale.js";
 import { InjectSettings } from "./inject-settings.js";
+import { EnhanceModulesSection } from "./enhance-modules.js";
 import { Btn, HelpTip } from "./primitives.js";
 import { patchEvidence, patchGroupCounts } from "./patch-status.js";
 import { PurgifySection } from "./settings-form.js";
@@ -16,7 +17,7 @@ import { readDrillAuth, setDock, requestDrill } from "../state/dock.js";
 
 const TABS = [
   ["status", "状态", "宿主兼容、补丁、破甲自检"],
-  ["prompt", "提示词", "注入正文与破甲强化段"],
+  ["prompt", "提示词", "增强模块、注入正文与分层控制"],
   ["rules", "规则", "规则集与工作区策略"],
   ["skills", "技能", "DSH 技能目录"],
   ["drill", "演练台", "红队演练与环境适配"],
@@ -275,122 +276,127 @@ export function PurgePage() {
     { className: "dshpp-page" },
     h("style", null, PURGE_CSS + NATIVE_CSS + PAGE_CSS),
     h(
-      "header",
-      { className: "dshpp-page-head" },
-      h("span", { className: "dshpp-page-glyph" }, h(PurgeGlyph, { size: 20 })),
-      h(
-        "div",
-        { className: "dshpp-page-title" },
-        h("h1", null, "Purge"),
-        h(
-          "p",
-          null,
-          active[2],
-          __COMMUNITY__
-            ? h(
-                "span",
-                { className: "dshpp-page-ver" },
-                "社区版 " + __PANEL_VERSION__,
-              )
-            : null,
-        ),
-      ),
-    ),
-    h(VersionNotice, { info }),
-    h(LayoutNotice, { info }),
-    tab === "status" && h(LiangshenNotice, { info }),
-    h(
-      "nav",
-      { className: "dshpp-page-tabs", role: "tablist" },
-      TABS.map(([id, label]) =>
-        h(
-          "button",
-          {
-            key: id,
-            type: "button",
-            role: "tab",
-            "aria-selected": tab === id ? "true" : "false",
-            className: tab === id ? "is-on" : "",
-            onClick: () => select(id),
-          },
-          label,
-        ),
-      ),
-    ),
-    h(
       "div",
-      { className: "dshpp-page-body" },
+      { className: "dshpp-page-shell" },
       h(
-        "div",
-        { hidden: tab !== "status", className: "dshpp-sec" },
-        h(StatusStrip, { info }),
-        h(PurgifySection, {
-          page: "status",
-          active: tab === "status",
-          onStatus: mergeInfo,
-        }),
-        h(StatusExtras),
-        h(CommunityMaintenance, { localVersion: info?.plugin_version || "" }),
-      ),
-      h(
-        "div",
-        { hidden: tab !== "prompt", className: "dshpp-sec" },
-        visited.prompt ? h(PurgifySection, { page: "prompt" }) : null,
-        visited.prompt ? h(InjectSettings) : null,
-      ),
-      h(
-        "div",
-        { hidden: tab !== "rules", className: "dshpp-sec" },
-        visited.rules ? h(RulesSection) : null,
-      ),
-      h(
-        "div",
-        { hidden: tab !== "skills", className: "dshpp-sec" },
-        visited.skills ? h(SkillsSection) : null,
-      ),
-      h(
-        "div",
-        { hidden: tab !== "more", className: "dshpp-sec" },
-        visited.more ? h(PurgifySection, { page: "more" }) : null,
-      ),
-      tab === "drill"
-        ? h(
-            "div",
-            { className: "dshpp-sec dshpp-page-drill" },
-            __dshPurgeDrill && __dshPurgeDrill.CSS
-              ? h("style", { "data-dsh-purge-drill": "1" }, __dshPurgeDrill.CSS)
+        "header",
+        { className: "dshpp-page-head" },
+        h("span", { className: "dshpp-page-glyph" }, h(PurgeGlyph, { size: 20 })),
+        h(
+          "div",
+          { className: "dshpp-page-title" },
+          h("h1", null, "Purge"),
+          h(
+            "p",
+            null,
+            active[2],
+            __COMMUNITY__
+              ? h(
+                  "span",
+                  { className: "dshpp-page-ver" },
+                  "社区版 " + __PANEL_VERSION__,
+                )
               : null,
-            readDrillAuth()
-              ? h(__dshPurgeDrill.Panel, { embedded: true })
-              : h(
-                  "div",
-                  { className: "dshpp-card" },
-                  h(
-                    "p",
-                    { className: "dshpp-muted" },
-                    "演练台需要先完成一次授权。",
-                  ),
-                  h(
-                    Btn,
-                    {
-                      kind: "primary",
-                      onClick: () => {
-                        setDock({ tab: "drill", authOpen: true });
-                        requestDrill("auth");
+          ),
+        ),
+      ),
+      h(VersionNotice, { info }),
+      h(LayoutNotice, { info }),
+      tab === "status" && h(LiangshenNotice, { info }),
+      h(
+        "nav",
+        { className: "dshpp-page-tabs", role: "tablist" },
+        TABS.map(([id, label]) =>
+          h(
+            "button",
+            {
+              key: id,
+              type: "button",
+              role: "tab",
+              "aria-selected": tab === id ? "true" : "false",
+              className: tab === id ? "is-on" : "",
+              onClick: () => select(id),
+            },
+            label,
+          ),
+        ),
+      ),
+      h(
+        "div",
+        { className: "dshpp-page-body" },
+        h(
+          "div",
+          { hidden: tab !== "status", className: "dshpp-sec" },
+          h(StatusStrip, { info }),
+          h(PurgifySection, {
+            page: "status",
+            active: tab === "status",
+            onStatus: mergeInfo,
+          }),
+          h(StatusExtras),
+          h(CommunityMaintenance, { localVersion: info?.plugin_version || "" }),
+        ),
+        h(
+          "div",
+          { hidden: tab !== "prompt", className: "dshpp-sec" },
+          visited.prompt ? h(EnhanceModulesSection) : null,
+          visited.prompt ? h(PurgifySection, { page: "prompt" }) : null,
+          visited.prompt ? h(InjectSettings) : null,
+        ),
+        h(
+          "div",
+          { hidden: tab !== "rules", className: "dshpp-sec" },
+          visited.rules ? h(RulesSection) : null,
+        ),
+        h(
+          "div",
+          { hidden: tab !== "skills", className: "dshpp-sec" },
+          visited.skills ? h(SkillsSection) : null,
+        ),
+        h(
+          "div",
+          { hidden: tab !== "more", className: "dshpp-sec" },
+          visited.more ? h(PurgifySection, { page: "more" }) : null,
+        ),
+        tab === "drill"
+          ? h(
+              "div",
+              { className: "dshpp-sec dshpp-page-drill" },
+              __dshPurgeDrill && __dshPurgeDrill.CSS
+                ? h("style", { "data-dsh-purge-drill": "1" }, __dshPurgeDrill.CSS)
+                : null,
+              readDrillAuth()
+                ? h(__dshPurgeDrill.Panel, { embedded: true })
+                : h(
+                    "div",
+                    { className: "dshpp-card" },
+                    h(
+                      "p",
+                      { className: "dshpp-muted" },
+                      "演练台需要先完成一次授权。",
+                    ),
+                    h(
+                      Btn,
+                      {
+                        kind: "primary",
+                        onClick: () => {
+                          setDock({ tab: "drill", authOpen: true });
+                          requestDrill("auth");
+                        },
                       },
-                    },
-                    "去授权",
+                      "去授权",
+                    ),
                   ),
-                ),
-          )
-        : null,
-    ),
-    h(
-      "footer",
-      { className: "dshpp-page-foot" },
-      __COMMUNITY__
-        ? "基于 YuJunZhiXue/dsh-purge 1.1.71 独立维护 · MIT · 保留原作者署名"
-        : "界面独立维护 · 基于 YuJunZhiXue/dsh-purge 1.1.71（MIT）",
+            )
+          : null,
+      ),
+      h(
+        "footer",
+        { className: "dshpp-page-foot" },
+        __COMMUNITY__
+          ? "基于 YuJunZhiXue/dsh-purge 1.1.71 独立维护 · MIT · 保留原作者署名"
+          : "界面独立维护 · 基于 YuJunZhiXue/dsh-purge 1.1.71（MIT）",
+      ),
     ),
   );
 }

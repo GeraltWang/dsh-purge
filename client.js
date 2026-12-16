@@ -54,7 +54,7 @@ var base_default = '.dshpp-root {\n  --dshpp-display:\n    "Songti SC", "Noto Se
 var native_default = '.dshpp-native.dshpp-root {\n  --dshpp-display: inherit;\n  --dshpp-sans: inherit;\n  --dshpp-paper: var(--dsw-alias-bg-base, transparent);\n  --dshpp-bg: transparent;\n  --dshpp-line: var(--dsw-alias-border-l1, #ddd);\n  --dshpp-ink: var(--dsw-alias-label-primary, #171717);\n  --dshpp-mute: var(--dsw-alias-label-secondary, #777);\n  --dshpp-accent: var(--dsw-alias-brand-primary, #4775ed);\n  --dshpp-fill: var(--dsw-alias-interactive-bg-hover, #f3f3f3);\n  container: purge-settings / inline-size;\n  font: inherit;\n  font-size: var(--dsh-content-font-size, 14px);\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-width: none;\n  padding: 0;\n  gap: 0;\n  border-radius: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n.dshpp-native * {\n  box-sizing: border-box;\n}\n.dshpp-native [hidden] {\n  display: none !important;\n}\n.dshpp-native-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 20px 20px 12px;\n  gap: 12px;\n  flex: none;\n}\n.dshpp-native-head h2 {\n  font: inherit;\n  font-size: 1.3em;\n  font-weight: 600;\n  margin: 0;\n}\n.dshpp-native-head p {\n  margin: 4px 0 0;\n  font-size: 0.85em;\n  color: var(--dshpp-mute);\n}\n.dshpp-native-badge {\n  font-size: 0.8em;\n  color: var(--dshpp-mute);\n}\n.dshpp-native-nav {\n  display: flex;\n  gap: 4px;\n  padding: 0 16px;\n  border-bottom: 1px solid var(--dshpp-line);\n  flex: none;\n  overflow-x: auto;\n}\n.dshpp-native-nav button {\n  font: inherit;\n  font-size: 0.92em;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: none;\n  color: var(--dshpp-mute);\n  padding: 10px 8px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.dshpp-native-nav button[aria-pressed="true"] {\n  color: var(--dshpp-ink);\n  border-bottom-color: var(--dshpp-accent);\n}\n.dshpp-native-content {\n  min-height: 0;\n  flex: 1;\n  overflow: auto;\n  padding: 16px 20px;\n  scrollbar-gutter: stable;\n  overscroll-behavior: contain;\n}\n.dshpp-native .dshpp-panel {\n  border: 0;\n  border-radius: 0;\n  padding: 0;\n  background: transparent;\n  min-width: 0;\n}\n.dshpp-native\n  :is(\n    h3,\n    h4,\n    .dshpp-title,\n    .dshpp-group-h strong,\n    .dshpp-metric b,\n    .dshpp-now-ver,\n    .dshpp-edition-name\n  ) {\n  font-family: inherit;\n  font-size: 1em;\n  letter-spacing: normal;\n  font-weight: 550;\n}\n.dshpp-native .dshpp-metric b {\n  font-size: 1.12em;\n}\n.dshpp-native .dshpp-head {\n  margin-bottom: 12px;\n}\n.dshpp-native .dshpp-sub {\n  margin-top: 0;\n  flex-wrap: wrap;\n}\n.dshpp-native :is(button, input, select, textarea) {\n  font-family: inherit;\n  box-shadow: none;\n  background-image: none;\n  max-width: 100%;\n}\n.dshpp-native .dshpp-btn {\n  font-size: 0.9em;\n  min-height: 32px;\n  border-radius: 7px;\n  padding: 6px 10px;\n  transform: none;\n  box-shadow: none;\n}\n.dshpp-native .dshpp-btn:hover:not(:disabled) {\n  background: var(--dshpp-fill);\n  box-shadow: none;\n  transform: none;\n}\n.dshpp-native .dshpp-btn-primary {\n  background: var(--dsw-alias-label-primary, #171717);\n  color: var(--dsw-alias-bg-base, #fff);\n  border-color: transparent;\n}\n.dshpp-native .dshpp-btn-primary:hover:not(:disabled) {\n  opacity: 0.85;\n  background: var(--dsw-alias-label-primary, #171717);\n}\n.dshpp-native :is(button, input, select, textarea):focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n  box-shadow: none;\n}\n.dshpp-native .dshpp-area {\n  font-family: inherit;\n  font-size: 0.92em;\n  line-height: 1.6;\n  min-height: 260px;\n  width: 100%;\n  border-radius: 8px;\n  background: transparent;\n  color: inherit;\n}\n.dshpp-native .dshpp-field {\n  font-size: 0.92em;\n  background: transparent;\n  color: inherit;\n}\n.dshpp-native .dshpp-metrics {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n.dshpp-native .dshpp-metric:nth-child(2) {\n  display: none;\n}\n.dshpp-native .dshpp-metric {\n  min-height: 60px;\n  padding: 12px;\n  background: var(--dshpp-fill);\n  border: 0;\n}\n.dshpp-native .dshpp-metric span {\n  font-size: 0.85em;\n}\n.dshpp-native .dshpp-editions {\n  margin: 10px 0;\n  border: 0;\n}\n.dshpp-native summary {\n  cursor: pointer;\n  color: var(--dshpp-mute);\n  padding: 8px 0;\n  font-size: 0.9em;\n}\n.dshpp-native .dshpp-edition {\n  grid-template-columns: 1fr auto;\n  gap: 8px;\n}\n.dshpp-native .dshpp-edition-name {\n  grid-column: 1/-1;\n}\n.dshpp-native .dshpp-edition .dshpp-btn {\n  min-width: 0;\n}\n.dshpp-native .dshpp-table {\n  table-layout: fixed;\n  font-size: 0.83em;\n}\n.dshpp-native .dshpp-table td {\n  word-break: break-word;\n  padding: 8px;\n}\n.dshpp-native .dshpp-table th {\n  padding: 8px;\n}\n.dshpp-native .dshpp-group-h {\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.dshpp-native .dshpp-group-h em {\n  font-size: 0.85em;\n}\n.dshpp-native .dshpp-row {\n  gap: 8px;\n}\n.dshpp-native .dshpp-hint {\n  font-size: 0.85em !important;\n  line-height: 1.6;\n  color: var(--dshpp-mute);\n}\n.dshpp-native .dshpp-more {\n  border-top: 1px solid var(--dshpp-line);\n  padding-top: 20px;\n  margin-top: 24px;\n}\n.dshpp-native .dshpp-more p {\n  font-size: 0.9em;\n  line-height: 1.6;\n  color: var(--dshpp-mute);\n}\n.dshpp-native .dshpp-attribution {\n  margin-top: 32px;\n  font-size: 0.78em !important;\n}\n\n/* \u6F14\u7EC3\u53F0\uFF1A\u65E7\u7248\u8DD1\u5728\u53EF\u62D6\u62FD\u60AC\u6D6E\u7A97\u91CC\uFF0C\u73B0\u5728\u5D4C\u5728\u53F3\u4FA7\u680F\uFF0C\u5FC5\u987B\u81EA\u5DF1\u6491\u5F00\u5E76\u5141\u8BB8\u6EDA\u52A8 */\n.dshpp-native-drill {\n  width: 100%;\n  min-width: 0;\n  min-height: 72vh;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n}\n.dshpp-native-drill > .rt-dock.rt-embedded {\n  flex: 1 1 auto;\n  min-height: 0;\n  min-width: 0;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n/* \u53F3\u4FA7\u680F\u5F88\u7A84\uFF1A\u5185\u90E8\u6240\u6709 flex \u884C\u90FD\u5F97\u80FD\u6362\u884C\uFF0C\u8F93\u5165\u6846\u4E0D\u80FD\u628A\u5144\u5F1F\u5143\u7D20\u6324\u6210 1ch \u5BBD */\n.dshpp-native-drill .rt-dock,\n.dshpp-native-drill .rt-dock * {\n  box-sizing: border-box;\n  min-width: 0;\n  word-break: normal;\n  overflow-wrap: anywhere;\n}\n.dshpp-native-drill .rt-dock input,\n.dshpp-native-drill .rt-dock textarea,\n.dshpp-native-drill .rt-dock select {\n  width: 100%;\n  max-width: 100%;\n}\n\n/* \u300C\u66F4\u65B0\u901A\u9053\u300D\u4E0E\u300C\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0 / \u6BCF N \u5C0F\u65F6\u300D\u540C\u884C\u5E76\u6392\uFF1A\u9AD8\u5EA6\u3001\u5706\u89D2\u3001\u5B57\u53F7\u5BF9\u9F50 select\u3002\n   \u540C\u4E00\u7EC4\u4EF6\u540C\u65F6\u6302\u5728\u63D2\u4EF6\u8BBE\u7F6E\u9875(.dshpp-native)\u548C\u5DE6\u4FA7 Purge \u6574\u9875(.dshpp-page)\uFF0C\n   \u4E24\u5904\u6839 class \u4E0D\u540C\uFF0C\u9009\u62E9\u5668\u5FC5\u987B\u90FD\u8986\u76D6\u3002 */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-open {\n  min-height: 32px;\n  padding: 4px 12px;\n  border-radius: 7px;\n  font-size: 0.9em;\n  white-space: nowrap;\n}\n/* \u65E7\u7248\u6807\u9898\u884C\u53F3\u5BF9\u9F50\u5E03\u5C40\u4FDD\u7559\u7ED9\u53EF\u80FD\u7684\u5916\u90E8\u8C03\u7528\uFF0C\u4F46\u4E3B\u5165\u53E3\u5DF2\u79FB\u5230\u8BBE\u7F6E\u884C\u3002 */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-head h3 {\n  margin: 0;\n}\n/* \u66F4\u65B0\u901A\u9053\u5BF9\u8BDD\u6846\uFF1A\u9762\u677F\u91CC\u6CA1\u6709\u53EF\u9760\u7684 react-dom portal\uFF0C\u7528\u56FA\u5B9A\u5B9A\u4F4D + \u906E\u7F69\u81EA\u5DF1\u5B9E\u73B0 */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12050;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: rgba(0, 0, 0, 0.55);\n  pointer-events: auto;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-card {\n  width: min(440px, 100%);\n  max-height: min(88vh, 720px);\n  overflow: auto;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 18px;\n  border-radius: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dshpp-ink);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-title {\n  margin: 0 0 2px;\n  font-family: inherit;\n  font-size: 1em;\n  font-weight: 600;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-label {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 0.88em;\n  color: var(--dshpp-mute);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-field {\n  width: 100%;\n  min-width: 0;\n  font-size: 0.92em;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-check {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.88em;\n  color: var(--dshpp-mute);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 4px;\n}\n\n:is(.dshpp-native, .dshpp-page) .dshpp-composer-settings {\n  padding-block: 2px 8px;\n  margin-bottom: 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-composer-settings h3 {\n  margin: 0;\n  font: inherit;\n  font-weight: 600;\n}\n.dshpp-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 44px;\n  cursor: pointer;\n}\n.dshpp-setting-row input[role="switch"] {\n  appearance: none;\n  flex: none;\n  box-sizing: border-box;\n  width: 32px;\n  height: 20px;\n  margin: 0 2px;\n  padding: 2px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.23));\n  cursor: pointer;\n}\n.dshpp-setting-row input::before {\n  content: "";\n  display: block;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--dsw-alias-label-secondary, #777);\n}\n.dshpp-setting-row input:checked {\n  background: var(--dshpp-accent);\n  border-color: var(--dshpp-accent);\n}\n.dshpp-setting-row input:checked::before {\n  transform: translateX(12px);\n  background: white;\n}\n.dshpp-setting-row input:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 3px;\n}\n.dshpp-setting-row input:disabled {\n  opacity: 0.6;\n}\n@media (forced-colors: active) {\n  .dshpp-setting-row input[role="switch"] {\n    appearance: auto;\n  }\n  .dshpp-setting-row input::before {\n    content: none;\n  }\n}\n@container purge-settings (max-width: 520px) {\n  .dshpp-native-head {\n    padding: 14px 12px 8px;\n  }\n  .dshpp-native-nav {\n    padding-inline: 8px;\n    gap: 0;\n  }\n  .dshpp-native-nav button {\n    flex: 1 0 auto;\n    min-height: 44px;\n  }\n  .dshpp-native-content {\n    padding: 12px;\n    scrollbar-gutter: auto;\n  }\n}\n';
 
 // src/styles/page.css
-var page_default = '/* \u6574\u9875\uFF08\u5DE6\u4FA7\u680F\u5165\u53E3\uFF09\u6837\u5F0F\uFF1A\u6CBF\u7528 DSH \u81EA\u5DF1\u7684\u5B57\u4F53\u3001\u95F4\u8DDD\u4E0E\u4E3B\u9898\u53D8\u91CF\uFF0C\u4E0D\u5F15\u5165\u81EA\u5B9A\u4E49\u5B57\u4F53\u3002 */\n.dshpp-page {\n  --dshpp-line: var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.22));\n  --dshpp-line-strong: var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.4));\n  --dshpp-fg: var(--dsw-alias-label-primary, currentColor);\n  --dshpp-mute: var(\n    --dsw-alias-label-secondary,\n    color-mix(in srgb, currentColor 62%, transparent)\n  );\n  --dshpp-bg: var(--dsw-alias-bg-layer-1, transparent);\n  --dshpp-bg-2: var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, 0.06));\n  --dshpp-accent: var(--dsw-alias-brand-primary, #4d6bfe);\n  --dshpp-ok: var(--dsw-alias-state-success-primary, #1f9d55);\n  --dshpp-warn: var(--dsw-alias-state-warn-primary, #b7791f);\n  --dshpp-bad: var(--dsw-alias-state-error-primary, #d14343);\n  box-sizing: border-box;\n  container: purge-page / inline-size;\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  min-height: 0;\n  overflow: auto;\n  padding: 20px clamp(12px, 3%, 32px) 32px;\n  color: var(--dshpp-fg);\n  font: inherit;\n  font-size: var(--dsh-content-font-size, 14px);\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n}\n.dshpp-page *,\n.dshpp-page *::before,\n.dshpp-page *::after {\n  box-sizing: border-box;\n}\n\n.dshpp-page-head {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  min-width: 0;\n}\n.dshpp-page-glyph {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  color: var(--dshpp-accent);\n  flex: none;\n}\n.dshpp-page-title {\n  min-width: 0;\n}\n.dshpp-page-title h1 {\n  margin: 0;\n  font-size: 1.3em;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n.dshpp-page-title p {\n  margin: 2px 0 0;\n  font-size: 0.86em;\n  color: var(--dshpp-mute);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-page-ver {\n  padding: 1px 6px;\n  border-radius: 999px;\n  border: 1px solid var(--dshpp-line);\n  font-size: 0.92em;\n}\n\n/* \u9876\u90E8\u4E00\u884C\u72B6\u6001\u6458\u8981\uFF1A\u4E0D\u7528\u5361\u7247\uFF0C\u8DDF DSH \u7684 subtitle \u884C\u4E00\u81F4 */\n.dshpp-strip {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px 18px;\n  margin: 0;\n  padding: 0 0 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  font-size: 0.86em;\n  color: var(--dshpp-mute);\n}\n.dshpp-strip-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-width: 0;\n}\n.dshpp-strip-item b {\n  color: var(--dshpp-fg);\n  font-weight: 600;\n}\n.dshpp-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--dshpp-mute);\n  flex: none;\n}\n.dshpp-dot.is-ok {\n  background: var(--dshpp-ok);\n}\n.dshpp-dot.is-warn {\n  background: var(--dshpp-warn);\n}\n.dshpp-dot.is-bad {\n  background: var(--dshpp-bad);\n}\n\n/* \u9875\u7B7E\uFF1A\u4E0B\u5212\u7EBF\u5F0F\uFF0C\u8DDF DSH \u8BBE\u7F6E\u9875\u7684 tab \u4E00\u81F4 */\n.dshpp-page-tabs {\n  display: flex;\n  gap: 2px;\n  margin: 10px 0 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  overflow-x: auto;\n  scrollbar-width: none;\n}\n.dshpp-page-tabs::-webkit-scrollbar {\n  display: none;\n}\n.dshpp-page-tabs button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 1em;\n  padding: 10px 12px;\n  border-bottom: 2px solid transparent;\n  margin-bottom: -1px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.dshpp-page-tabs button:hover {\n  color: var(--dshpp-fg);\n}\n.dshpp-page-tabs button[aria-selected="true"] {\n  color: var(--dshpp-fg);\n  border-bottom-color: var(--dshpp-accent);\n  font-weight: 600;\n}\n\n.dshpp-page-body {\n  padding-top: 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.dshpp-sec {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.dshpp-sec[hidden] {\n  display: none;\n}\n\n/* \u5361\u7247\uFF1ADSH \u7684 layer-1 \u9762\u677F */\n.dshpp-page .dshpp-card,\n.dshpp-page section.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  border-radius: var(--dsw-radius-md, 10px);\n  background: var(--dshpp-bg);\n  padding: 16px 18px;\n  margin: 0;\n  min-width: 0;\n}\n.dshpp-page .dshpp-card > h3:first-child,\n.dshpp-page section.dshpp-panel > h3:first-child {\n  margin: 0 0 12px;\n  font-size: 1em;\n  font-weight: 600;\n}\n.dshpp-page .dshpp-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n/* \u5B57\u6BB5\u884C\uFF1A\u5DE6\u6807\u9898\u53F3\u63A7\u4EF6\uFF1B\u7A84\u5C4F\u81EA\u52A8\u6362\u884C */\n.dshpp-page .dshpp-field {\n  display: grid;\n  grid-template-columns: minmax(120px, 190px) 1fr;\n  gap: 8px 14px;\n  align-items: center;\n}\n.dshpp-page .dshpp-field > .dshpp-field-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.92em;\n  color: var(--dshpp-fg);\n}\n.dshpp-page .dshpp-field > .dshpp-field-body {\n  min-width: 0;\n}\n@container purge-page (max-width: 640px) {\n  .dshpp-page .dshpp-field {\n    grid-template-columns: 1fr;\n  }\n}\n\n.dshpp-page .dshpp-muted,\n.dshpp-page .dshpp-hint {\n  color: var(--dshpp-mute) !important;\n  font-size: 0.86em !important;\n  line-height: 1.6;\n  margin: 0;\n}\n\n.dshpp-page .dshpp-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  min-width: 0;\n}\n.dshpp-page input,\n.dshpp-page select,\n.dshpp-page textarea {\n  font: inherit;\n  color: var(--dshpp-fg);\n  background: var(--dshpp-bg-2);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  padding: 7px 10px;\n  max-width: 100%;\n}\n.dshpp-page input:focus-visible,\n.dshpp-page select:focus-visible,\n.dshpp-page textarea:focus-visible {\n  outline: 2px solid color-mix(in srgb, var(--dshpp-accent) 55%, transparent);\n  outline-offset: 1px;\n}\n.dshpp-page textarea {\n  width: 100%;\n  min-height: 320px;\n  resize: vertical;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 0.86em;\n  line-height: 1.6;\n}\n\n.dshpp-page .dshpp-btn {\n  font: inherit;\n  font-size: 0.9em;\n  border-radius: 8px;\n  padding: 6px 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  color: var(--dshpp-fg);\n  cursor: pointer;\n  white-space: nowrap;\n}\n.dshpp-page .dshpp-btn:hover:not(:disabled) {\n  border-color: var(--dshpp-line-strong);\n}\n.dshpp-page .dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n/* \u4E3B\u6309\u94AE\uFF1A\u4E0D\u8981\u7528 brand-primary \u5F53\u5E95\u8272\u2014\u2014\u6DF1\u8272\u6A21\u5F0F\u4E0B\u5B83\u662F\u9AD8\u4EAE\u6587\u5B57\u8272\uFF0C\n   \u76F4\u63A5\u94FA\u6210\u80CC\u666F\u5C31\u6210\u4E86"\u767D\u5E95\u767D\u5B57"\u7684\u65B9\u5757\u3002\u8FD9\u91CC\u7528\u56FA\u5B9A\u7684\u5B9E\u5FC3\u7EFF + \u767D\u5B57\u3002 */\n.dshpp-page {\n  --dshpp-solid: #2f6b4f;\n  --dshpp-solid-hover: #3a8260;\n  --dshpp-solid-danger: #a63b3b;\n  --dshpp-solid-danger-hover: #bd4747;\n}\n.dshpp-page .dshpp-btn-primary {\n  background: var(--dshpp-solid);\n  border-color: var(--dshpp-solid);\n  color: #fff;\n  font-weight: 600;\n}\n.dshpp-page .dshpp-btn-primary:hover:not(:disabled) {\n  background: var(--dshpp-solid-hover);\n  border-color: var(--dshpp-solid-hover);\n}\n.dshpp-page .dshpp-btn-solid-danger {\n  background: var(--dshpp-solid-danger);\n  border-color: var(--dshpp-solid-danger);\n  color: #fff;\n}\n.dshpp-page .dshpp-btn-solid-danger:hover:not(:disabled) {\n  background: var(--dshpp-solid-danger-hover);\n  border-color: var(--dshpp-solid-danger-hover);\n}\n.dshpp-page .dshpp-btn-danger {\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);\n}\n.dshpp-page .dshpp-btn-tiny {\n  padding: 3px 8px;\n  font-size: 0.82em;\n}\n\n.dshpp-page .dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 8px;\n  border-radius: 999px;\n  font-size: 0.8em;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n}\n.dshpp-page .dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 35%, transparent);\n}\n.dshpp-page .dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 35%, transparent);\n}\n.dshpp-page .dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);\n}\n\n.dshpp-page .dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.86em;\n}\n.dshpp-page .dshpp-table th,\n.dshpp-page .dshpp-table td {\n  text-align: left;\n  padding: 7px 10px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: top;\n  overflow-wrap: anywhere;\n}\n.dshpp-page .dshpp-table th {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  font-size: 0.95em;\n}\n.dshpp-page .dshpp-group-h {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  width: 100%;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  padding: 8px 0;\n  cursor: pointer;\n}\n.dshpp-page .dshpp-count {\n  color: var(--dshpp-mute);\n  font-size: 0.85em;\n}\n\n/* \u6F14\u7EC3\u53F0\u5360\u6EE1\u5269\u4F59\u9AD8\u5EA6 */\n.dshpp-page-drill {\n  min-height: 60vh;\n}\n.dshpp-page-drill .rt-dock.rt-embedded {\n  width: 100%;\n  min-width: 0;\n}\n\n.dshpp-page-foot {\n  margin-top: 28px;\n  padding-top: 14px;\n  border-top: 1px solid var(--dshpp-line);\n  font-size: 0.8em;\n  color: var(--dshpp-mute);\n}\n\n/* \u540D\u8BCD\u89E3\u91CA\uFF1A\u6807\u9898\u540E\u9762\u7684\u5C0F\u95EE\u53F7 */\n.dshpp-help {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n.dshpp-help-btn {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 0.85em;\n  line-height: 1;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  border: 1px solid var(--dshpp-line);\n  cursor: help;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n}\n.dshpp-help-btn:hover,\n.dshpp-help-btn[aria-expanded="true"] {\n  color: var(--dshpp-fg);\n  border-color: var(--dshpp-line-strong);\n  background: var(--dshpp-bg-2);\n}\n.dshpp-tip {\n  position: absolute;\n  left: 0;\n  top: calc(100% + 6px);\n  z-index: 2147483000;\n  width: max-content;\n  max-width: min(340px, 70vw);\n  padding: 9px 11px;\n  border-radius: 8px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-overlay, canvas);\n  color: var(--dshpp-fg);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);\n  font-size: 0.82em;\n  line-height: 1.6;\n  white-space: normal;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.dshpp-tip b {\n  font-weight: 600;\n}\n\n.dshpp-page .dshpp-warn {\n  margin: 10px 0 0;\n  padding: 8px 12px;\n  border-radius: 8px;\n  border: 1px solid color-mix(in srgb, var(--dshpp-warn) 45%, transparent);\n  color: var(--dshpp-warn);\n  background: color-mix(in srgb, var(--dshpp-warn) 10%, transparent);\n  font-size: 0.86em;\n}\n\n/* \u64CD\u4F5C\u6761\uFF1A\u6700\u5E38\u7528\u7684\u300C\u5E94\u7528\u300D\u56FA\u5B9A\u5728\u5185\u5BB9\u533A\u9876\u90E8 */\n.dshpp-page .dshpp-actions {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 0 12px;\n  margin: -4px 0 6px;\n  background: linear-gradient(\n    var(--dsw-alias-bg-base, canvas) 78%,\n    transparent\n  );\n  backdrop-filter: blur(2px);\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-page .dshpp-actions .dshpp-pill {\n  margin-left: auto;\n}\n\n/* \u6307\u6807\uFF1A\u4E09\u5217\u7D27\u51D1 */\n.dshpp-page .dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));\n  gap: 10px;\n  margin: 4px 0 2px;\n}\n.dshpp-page .dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  padding: 10px 12px;\n  background: var(--dshpp-bg-2);\n  min-width: 0;\n}\n.dshpp-page .dshpp-metric b {\n  display: block;\n  font-size: 1.05em;\n  font-weight: 600;\n  margin-bottom: 2px;\n  overflow-wrap: anywhere;\n}\n.dshpp-page .dshpp-metric span {\n  color: var(--dshpp-mute);\n  font-size: 0.82em;\n}\n\n/* \u6298\u53E0\u5757\uFF1A\u8865\u4E01\u660E\u7EC6 / \u7EF4\u62A4 / \u81EA\u68C0 */\n.dshpp-page .dshpp-fold,\n.dshpp-page .dshpp-fold-inline {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  background: var(--dshpp-bg);\n  padding: 0 12px;\n}\n.dshpp-page .dshpp-fold > summary,\n.dshpp-page .dshpp-fold-inline > summary {\n  cursor: pointer;\n  padding: 10px 0;\n  font-size: 0.92em;\n  color: var(--dshpp-fg);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.dshpp-page .dshpp-fold > summary::-webkit-details-marker,\n.dshpp-page .dshpp-fold-inline > summary::-webkit-details-marker {\n  display: none;\n}\n.dshpp-page .dshpp-fold > summary::before,\n.dshpp-page .dshpp-fold-inline > summary::before {\n  content: "\u25B8";\n  color: var(--dshpp-mute);\n  font-size: 0.9em;\n  transition: transform 0.12s ease;\n}\n.dshpp-page .dshpp-fold[open] > summary::before,\n.dshpp-page .dshpp-fold-inline[open] > summary::before {\n  transform: rotate(90deg);\n}\n.dshpp-page .dshpp-fold > summary b,\n.dshpp-page .dshpp-fold-inline > summary b {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  margin-left: auto;\n}\n\n/* \u72B6\u6001\u884C\uFF08\u81EA\u68C0 / \u5F3A\u5316\u6BB5\uFF09 */\n.dshpp-page .dshpp-line {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 6px 0;\n}\n.dshpp-page .dshpp-line + .dshpp-line {\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-page .dshpp-line-main {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 0.92em;\n  min-width: 0;\n}\n.dshpp-page .dshpp-line-main b {\n  font-weight: 600;\n}\n.dshpp-page .dshpp-fold-inline {\n  border: 0;\n  padding: 0;\n  background: transparent;\n}\n.dshpp-page .dshpp-fold-inline > summary {\n  padding: 2px 0;\n  color: var(--dshpp-mute);\n  font-size: 0.86em;\n}\n.dshpp-page .dshpp-fold-inline[open] {\n  flex-basis: 100%;\n}\n\n/* \u9010\u5C42\u81EA\u68C0\uFF1A\u4E24\u5217/\u591A\u5217\u7F51\u683C\uFF0C\u4E0D\u518D\u4E00\u6761\u4E00\u884C */\n.dshpp-page .dshpp-checks {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 2px 14px;\n  padding: 6px 0 10px;\n}\n.dshpp-page .dshpp-check {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.84em;\n  min-width: 0;\n  padding: 2px 0;\n}\n.dshpp-page .dshpp-check.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-page .dshpp-check-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n.dshpp-page .dshpp-check-val {\n  margin-left: auto;\n  color: var(--dshpp-mute);\n  font-variant-numeric: tabular-nums;\n}\n\n/* \u72B6\u6001\u9875 hero\uFF1A\u4E00\u773C\u770B\u5230"\u73B0\u5728\u4EC0\u4E48\u72B6\u6001\u3001\u4E0B\u4E00\u6B65\u70B9\u54EA" */\n.dshpp-page .dshpp-hero {\n  border: 1px solid var(--dshpp-line);\n  border-radius: var(--dsw-radius-md, 10px);\n  background: var(--dshpp-bg);\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.dshpp-page .dshpp-hero-state {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 1.02em;\n  min-width: 0;\n}\n.dshpp-page .dshpp-hero-state b {\n  font-weight: 600;\n}\n.dshpp-page .dshpp-hero-sub {\n  margin-left: auto;\n  color: var(--dshpp-mute);\n  font-size: 0.82em;\n}\n.dshpp-page .dshpp-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.dshpp-page .dshpp-btn-lead {\n  padding: 9px 20px;\n  font-size: 0.98em;\n  font-weight: 600;\n  border-radius: 10px;\n}\n.dshpp-page .dshpp-hero-hint {\n  margin: 0;\n  color: var(--dshpp-mute);\n  font-size: 0.84em;\n  line-height: 1.6;\n}\n.dshpp-check.is-warn {\n  color: var(--dshpp-warn);\n}\n\n.dshpp-page .dshpp-probe-msg {\n  margin: 6px 0 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px dashed var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  font-size: 0.82em;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n@container purge-page (max-width: 520px) {\n  .dshpp-page-head {\n    gap: 8px;\n  }\n  .dshpp-page-tabs {\n    gap: 0;\n  }\n  .dshpp-page-tabs button {\n    flex: 1 0 auto;\n    padding-inline: 6px;\n    min-height: 44px;\n  }\n  .dshpp-page-body {\n    padding-top: 12px;\n  }\n  .dshpp-sec {\n    gap: 12px;\n  }\n  .dshpp-page :is(.dshpp-card, section.dshpp-panel, .dshpp-hero) {\n    padding: 12px;\n  }\n  .dshpp-strip {\n    column-gap: 12px;\n  }\n  .dshpp-page :is(.dshpp-row, .dshpp-sub, .dshpp-hero-state) {\n    flex-wrap: wrap;\n  }\n  .dshpp-page :is(input, select, textarea) {\n    max-width: 100%;\n    min-width: 0;\n  }\n  .dshpp-page .dshpp-table {\n    table-layout: fixed;\n    overflow-wrap: anywhere;\n  }\n}\n\n/* The detail route owns scrolling; the sidebar owns its own viewport. */\n.dshpp-detail-settings .dshpp-page {\n  height: auto;\n  overflow: visible;\n  padding-inline: 0;\n}\n\n/* \u2500\u2500 \u72B6\u6001\u9875\u91CD\u6392\uFF081.7.18\uFF09\uFF1A\u5065\u5EB7\u5EA6 / \u8865\u4E01\u7EC4\u5F00\u5173 / \u8FC7\u6EE4 / \u5199\u5165\u6D41\u7A0B \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n.dshpp-scan {\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 12px;\n  padding: 6px 2px;\n  cursor: pointer;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n  white-space: nowrap;\n}\n.dshpp-scan:hover {\n  color: var(--dshpp-fg);\n}\n.dshpp-scan:disabled {\n  cursor: default;\n  opacity: 0.55;\n}\n\n.dshpp-health {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 14px 16px;\n  margin-top: 12px;\n  background: var(--dshpp-bg);\n  min-width: 0;\n}\n.dshpp-health-top {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.dshpp-health-big {\n  font-size: 26px;\n  font-weight: 660;\n  letter-spacing: -0.3px;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-health-big small {\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--dshpp-mute);\n  letter-spacing: 0;\n}\n.dshpp-health-verdict {\n  font-size: 12.5px;\n  color: var(--dshpp-mute);\n  min-width: 0;\n}\n.dshpp-bar {\n  display: flex;\n  height: 7px;\n  border-radius: 99px;\n  overflow: hidden;\n  background: var(--dshpp-bg-2);\n  margin: 10px 0 12px;\n}\n.dshpp-bar i {\n  display: block;\n  height: 100%;\n}\n.dshpp-bar .is-ok {\n  background: var(--dshpp-ok);\n}\n.dshpp-bar .is-wait {\n  background: var(--dshpp-warn);\n}\n.dshpp-bar .is-off {\n  background: var(--dshpp-mute);\n  opacity: 0.45;\n}\n.dshpp-tiles {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 10px;\n}\n.dshpp-tile {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  padding: 8px 11px;\n  background: var(--dshpp-bg-2);\n  min-width: 0;\n}\n.dshpp-tile.is-na {\n  border-style: dashed;\n}\n.dshpp-tile-k {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n  white-space: nowrap;\n}\n.dshpp-tile-v {\n  margin-top: 2px;\n  font-size: 18px;\n  font-weight: 640;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-tile.is-ok .dshpp-tile-v {\n  color: var(--dshpp-ok);\n}\n.dshpp-tile.is-wait .dshpp-tile-v {\n  color: var(--dshpp-warn);\n}\n.dshpp-tile.is-off .dshpp-tile-v,\n.dshpp-tile.is-na .dshpp-tile-v {\n  color: var(--dshpp-mute);\n}\n\n.dshpp-switches {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n  margin-top: 12px;\n}\n.dshpp-sw {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 12px 14px;\n  background: var(--dshpp-bg);\n  min-width: 0;\n}\n.dshpp-sw.is-on {\n  box-shadow: inset 3px 0 0 var(--dshpp-accent);\n}\n.dshpp-sw-h {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.dshpp-sw-t {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-weight: 600;\n  min-width: 0;\n}\n.dshpp-sw-d {\n  margin: 6px 0 8px;\n  font-size: 12.5px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n}\n.dshpp-sw-f {\n  display: flex;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.dshpp-chip {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  padding: 2px 8px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-chip.is-on {\n  color: var(--dshpp-accent);\n  border-color: currentColor;\n}\n.dshpp-track {\n  position: relative;\n  width: 42px;\n  height: 24px;\n  flex: none;\n  padding: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  background: var(--dshpp-bg-2);\n  cursor: pointer;\n}\n.dshpp-track.is-on {\n  background: var(--dshpp-accent);\n  border-color: var(--dshpp-accent);\n}\n.dshpp-track:disabled {\n  cursor: default;\n  opacity: 0.55;\n}\n.dshpp-knob {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 18px;\n  height: 18px;\n  border-radius: 99px;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);\n  transition: transform 0.15s ease;\n}\n.dshpp-track.is-on .dshpp-knob {\n  transform: translateX(18px);\n}\n.dshpp-sw-note {\n  margin: 6px 0 0;\n  font-size: 12.5px;\n  color: var(--dshpp-ok);\n}\n.dshpp-sw-note.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-sw-hint {\n  margin: 6px 2px 0;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-filter {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  margin: 10px 0 8px;\n}\n.dshpp-fbtn {\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--dshpp-mute);\n  border-radius: 99px;\n  padding: 4px 10px;\n  min-height: 32px;\n  font: inherit;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.dshpp-fbtn:hover {\n  background: var(--dshpp-bg-2);\n}\n.dshpp-fbtn.is-cur {\n  color: var(--dshpp-accent);\n  border-color: currentColor;\n  background: color-mix(in srgb, var(--dshpp-accent) 10%, transparent);\n}\n.dshpp-fbtn-n {\n  margin-left: 5px;\n  opacity: 0.7;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-filter-hint {\n  margin-left: auto;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-caret {\n  width: 12px;\n  flex: none;\n  color: var(--dshpp-mute);\n  font-size: 10px;\n}\n.dshpp-group-chips {\n  margin-left: auto;\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n}\n.dshpp-group-notes {\n  margin: 0;\n  padding: 0 12px 8px 30px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-row-note {\n  display: block;\n  margin-top: 1px;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-flow {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 13px 15px;\n  margin-top: 12px;\n  background: var(--dshpp-bg);\n}\n.dshpp-flow h4 {\n  margin: 0 0 10px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.dshpp-steps {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n.dshpp-step {\n  display: flex;\n  gap: 9px;\n  min-width: 0;\n}\n.dshpp-step-no {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  display: grid;\n  place-items: center;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-step b {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.dshpp-step span {\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-flow-foot {\n  margin: 10px 0 0;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n\n/* \u7A84\u5C4F\uFF1A\u4E24\u5217 \u2192 \u5355\u5217\uFF0C\u56DB\u683C \u2192 2\xD72\uFF0C\u5F00\u5173\u52A0\u5927\u89E6\u6478\u76EE\u6807 */\n@container purge-page (max-width: 640px) {\n  .dshpp-health-big {\n    font-size: 22px;\n  }\n  .dshpp-tiles {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .dshpp-switches {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-steps {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-filter-hint {\n    display: none;\n  }\n  .dshpp-track {\n    width: 46px;\n    height: 26px;\n  }\n  .dshpp-knob {\n    width: 20px;\n    height: 20px;\n  }\n  .dshpp-track.is-on .dshpp-knob {\n    transform: translateX(20px);\n  }\n  .dshpp-group-notes {\n    padding-left: 12px;\n  }\n  /* \u7A84\u5C4F\uFF1A\u7EC4\u5934\u5141\u8BB8\u6362\u884C\uFF0C\u72B6\u6001\u80F6\u56CA\u72EC\u5360\u4E00\u884C\uFF0C\u5426\u5219\u53EA\u4F1A\u9732\u51FA\u7B2C\u4E00\u4E2A */\n  .dshpp-group-h {\n    flex-wrap: wrap;\n    row-gap: 4px;\n  }\n  .dshpp-group-chips {\n    flex: 1 0 100%;\n    margin-left: 0;\n    justify-content: flex-start;\n  }\n  .dshpp-group-h {\n    justify-content: flex-start;\n    column-gap: 8px;\n  }\n  .dshpp-group-h .dshpp-count {\n    margin-left: auto;\n  }\n  /* \u4E09\u5217\u8868\u683C\u5728 360px \u4F1A\u9876\u7834\u5BB9\u5668\uFF1A\u56FA\u5B9A\u5217\u5BBD + \u5141\u8BB8\u72B6\u6001\u8BCD\u6362\u884C */\n  .dshpp-page .dshpp-table {\n    width: 100%;\n    table-layout: fixed;\n  }\n  .dshpp-page .dshpp-table :is(th, td):first-child {\n    width: 44px;\n  }\n  .dshpp-page .dshpp-table :is(th, td):last-child {\n    width: 88px;\n  }\n  .dshpp-page .dshpp-table .dshpp-pill {\n    white-space: normal;\n    text-align: center;\n  }\n  .dshpp-sw-d,\n  .dshpp-sw-hint,\n  .dshpp-group-notes {\n    overflow-wrap: anywhere;\n  }\n}\n\n@container purge-page (max-width: 400px) {\n  .dshpp-tile-k {\n    white-space: normal;\n  }\n  .dshpp-fbtn {\n    padding: 4px 8px;\n    font-size: 12px;\n  }\n  .dshpp-sw {\n    padding: 11px 12px;\n  }\n  .dshpp-health {\n    padding: 12px;\n  }\n}\n\n/* \u8865\u4E01\u660E\u7EC6\u6539\u6210\u5E38\u663E\u533A\u5757\uFF08\u4E0D\u518D\u662F\u6298\u53E0\u58F3\uFF09 */\n.dshpp-fold.is-open {\n  display: block;\n}\n.dshpp-fold-t {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin: 18px 0 6px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.dshpp-fold-n {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n\n/* \u2500\u2500 \u89C6\u89C9\u5BF9\u9F50\u6837\u7A3F\uFF081.7.18\uFF09\uFF1A\u6570\u5B57\u3001\u95F4\u8DDD\u3001\u5706\u89D2\u3001\u989C\u8272\u7EDF\u4E00\u5230\u540C\u4E00\u5957\u523B\u5EA6 \u2500\u2500\u2500\u2500\u2500\u2500\n   DSH \u81EA\u8EAB\u7684 brand \u8272\u662F\u5355\u8272\u9ED1\u767D\uFF0C\u6837\u7A3F\u7528\u7684\u662F\u54C1\u724C\u84DD/\u7EFF\uFF1B\u8FD9\u91CC\u53EA\u5728\u672C\u9875\u8303\u56F4\u5185\n   \u8986\u76D6\uFF0C\u907F\u514D\u5F71\u54CD\u9762\u677F\u5176\u5B83\u533A\u5757\u3002 */\n.dshpp-page {\n  --pg-accent: #2563eb;\n  --pg-ok: #15803d;\n  --pg-warn: #b45309;\n}\n\n/* \u6807\u9898\u884C\uFF1A\u9875\u9762\u540D + \u64CD\u4F5C\u7EC4 + \u626B\u63CF\u65F6\u95F4 */\n.dshpp-status-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin: 2px 0 16px;\n}\n.dshpp-status-title {\n  margin: 0;\n  font-size: 19px;\n  font-weight: 650;\n  letter-spacing: -0.2px;\n}\n.dshpp-status-ops {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-status-note {\n  margin: -8px 0 12px;\n  font-size: 12.5px;\n  color: var(--dshpp-mute);\n}\n\n/* \u6309\u94AE\uFF1A\u6837\u7A3F\u7684 9px \u5706\u89D2 / 13px \u5B57 / \u4E3B\u6309\u94AE\u53CD\u8272 */\n.dshpp-page .dshpp-btn {\n  font-size: 13px;\n  padding: 7px 13px;\n  border-radius: 9px;\n  line-height: 1.2;\n}\n.dshpp-page .dshpp-btn.dshpp-btn-apply {\n  background: var(--dshpp-fg);\n  border-color: var(--dshpp-fg);\n  color: var(--dshpp-bg, #fff);\n  font-weight: 560;\n}\n.dshpp-page .dshpp-btn.dshpp-btn-apply:not(:disabled):hover {\n  opacity: 0.88;\n}\n\n/* \u5065\u5EB7\u5EA6\uFF1A\u4E3B\u6570\u5B57\u4E0E\u56DB\u683C */\n.dshpp-health {\n  padding: 18px 20px;\n  border-radius: 12px;\n}\n.dshpp-health-big {\n  font-size: 30px;\n  font-weight: 680;\n}\n.dshpp-health-big small {\n  font-size: 15px;\n}\n.dshpp-tile {\n  padding: 10px 12px;\n}\n.dshpp-tile-k {\n  font-size: 11.5px;\n}\n.dshpp-tile-v {\n  font-size: 19px;\n  font-weight: 640;\n}\n\n/* \u5F00\u5173\uFF1A\u54C1\u724C\u84DD\u800C\u4E0D\u662F\u5355\u8272\u9ED1 */\n.dshpp-sw {\n  padding: 15px 17px;\n  border-radius: 12px;\n}\n.dshpp-sw-t {\n  font-size: 14px;\n}\n.dshpp-sw-d {\n  font-size: 12.5px;\n}\n.dshpp-chip {\n  font-size: 11.5px;\n  padding: 2px 8px;\n}\n.dshpp-track.is-on {\n  background: var(--pg-accent);\n  border-color: var(--pg-accent);\n}\n\n/* \u8FC7\u6EE4\u6761\uFF1A\u9009\u4E2D\u6001\u7528\u6837\u7A3F\u7684\u84DD\u8272\u63CF\u8FB9 + \u6D45\u5E95 */\n.dshpp-fbtn {\n  font-size: 12.5px;\n}\n.dshpp-fbtn.is-cur {\n  color: var(--pg-accent);\n  border-color: var(--pg-accent);\n  background: color-mix(in srgb, var(--pg-accent) 10%, transparent);\n}\n\n/* \u660E\u7EC6\u8868\uFF1A13px \u6B63\u6587\u300111.5px \u72B6\u6001\u80F6\u56CA */\n.dshpp-page .dshpp-table {\n  font-size: 13px;\n}\n.dshpp-page .dshpp-table th {\n  font-size: 11.5px;\n  letter-spacing: 0.03em;\n  padding: 7px 15px;\n}\n.dshpp-page .dshpp-table td {\n  padding: 7px 15px;\n}\n.dshpp-page .dshpp-pill {\n  font-size: 11.5px;\n  padding: 2px 8px;\n}\n.dshpp-caret {\n  font-size: 10px;\n}\n.dshpp-group-notes {\n  font-size: 11.5px;\n}\n\n/* \u5199\u5165\u6D41\u7A0B */\n.dshpp-flow {\n  padding: 16px 18px;\n  border-radius: 12px;\n}\n.dshpp-flow h4 {\n  font-size: 13.5px;\n}\n.dshpp-step b {\n  font-size: 13px;\n}\n.dshpp-step span {\n  font-size: 12.5px;\n}\n\n/* \u7EF4\u62A4\u533A\u5934\u90E8\u7684\u7248\u672C\u53F7 */\n.dshpp-maint-head {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.dshpp-maint-head h3 {\n  margin: 0;\n}\n.dshpp-maint-ver {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n}\n.dshpp-maint-ver b {\n  font-weight: 600;\n  color: var(--pg-ok);\n  border: 1px solid color-mix(in srgb, var(--pg-ok) 40%, transparent);\n  border-radius: 99px;\n  padding: 0 6px;\n  font-size: 11px;\n}\n\n/* \u660E\u7EC6\u8868\u7B2C\u4E8C\u884C\uFF1A\u82F1\u6587\u6807\u8BC6\u7B26\uFF08\u5BF9\u9F50\u6837\u7A3F\u7684\u4E24\u884C\u7ED3\u6784\uFF09 */\n.dshpp-row-en {\n  display: block;\n  margin-top: 1px;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  letter-spacing: 0.01em;\n}\n';
+var page_default = '/* \u6574\u9875\uFF08\u5DE6\u4FA7\u680F\u5165\u53E3\uFF09\u6837\u5F0F\uFF1A\u6CBF\u7528 DSH \u81EA\u5DF1\u7684\u5B57\u4F53\u3001\u95F4\u8DDD\u4E0E\u4E3B\u9898\u53D8\u91CF\uFF0C\u4E0D\u5F15\u5165\u81EA\u5B9A\u4E49\u5B57\u4F53\u3002 */\n.dshpp-page {\n  --dshpp-line: var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.22));\n  --dshpp-line-strong: var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.4));\n  --dshpp-fg: var(--dsw-alias-label-primary, currentColor);\n  --dshpp-mute: var(\n    --dsw-alias-label-secondary,\n    color-mix(in srgb, currentColor 62%, transparent)\n  );\n  --dshpp-bg: var(--dsw-alias-bg-layer-1, transparent);\n  --dshpp-bg-2: var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, 0.06));\n  --dshpp-accent: var(--dsw-alias-brand-primary, #4d6bfe);\n  --dshpp-ok: var(--dsw-alias-state-success-primary, #1f9d55);\n  --dshpp-warn: var(--dsw-alias-state-warn-primary, #b7791f);\n  --dshpp-bad: var(--dsw-alias-state-error-primary, #d14343);\n  box-sizing: border-box;\n  container: purge-page / inline-size;\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  min-height: 0;\n  overflow: auto;\n  padding: 20px clamp(12px, 3%, 32px) 32px;\n  color: var(--dshpp-fg);\n  font: inherit;\n  font-size: var(--dsh-content-font-size, 14px);\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n}\n.dshpp-page *,\n.dshpp-page *::before,\n.dshpp-page *::after {\n  box-sizing: border-box;\n}\n\n.dshpp-page-head {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  min-width: 0;\n}\n.dshpp-page-glyph {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  color: var(--dshpp-accent);\n  flex: none;\n}\n.dshpp-page-title {\n  min-width: 0;\n}\n.dshpp-page-title h1 {\n  margin: 0;\n  font-size: 1.3em;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n.dshpp-page-title p {\n  margin: 2px 0 0;\n  font-size: 0.86em;\n  color: var(--dshpp-mute);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-page-ver {\n  padding: 1px 6px;\n  border-radius: 999px;\n  border: 1px solid var(--dshpp-line);\n  font-size: 0.92em;\n}\n\n/* \u9876\u90E8\u4E00\u884C\u72B6\u6001\u6458\u8981\uFF1A\u4E0D\u7528\u5361\u7247\uFF0C\u8DDF DSH \u7684 subtitle \u884C\u4E00\u81F4 */\n.dshpp-strip {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px 18px;\n  margin: 0;\n  padding: 0 0 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  font-size: 0.86em;\n  color: var(--dshpp-mute);\n}\n.dshpp-strip-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-width: 0;\n}\n.dshpp-strip-item b {\n  color: var(--dshpp-fg);\n  font-weight: 600;\n}\n.dshpp-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--dshpp-mute);\n  flex: none;\n}\n.dshpp-dot.is-ok {\n  background: var(--dshpp-ok);\n}\n.dshpp-dot.is-warn {\n  background: var(--dshpp-warn);\n}\n.dshpp-dot.is-bad {\n  background: var(--dshpp-bad);\n}\n\n/* \u9875\u7B7E\uFF1A\u4E0B\u5212\u7EBF\u5F0F\uFF0C\u8DDF DSH \u8BBE\u7F6E\u9875\u7684 tab \u4E00\u81F4 */\n.dshpp-page-tabs {\n  display: flex;\n  gap: 2px;\n  margin: 10px 0 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  overflow-x: auto;\n  scrollbar-width: none;\n}\n.dshpp-page-tabs::-webkit-scrollbar {\n  display: none;\n}\n.dshpp-page-tabs button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 1em;\n  padding: 10px 12px;\n  border-bottom: 2px solid transparent;\n  margin-bottom: -1px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.dshpp-page-tabs button:hover {\n  color: var(--dshpp-fg);\n}\n.dshpp-page-tabs button[aria-selected="true"] {\n  color: var(--dshpp-fg);\n  border-bottom-color: var(--dshpp-accent);\n  font-weight: 600;\n}\n\n.dshpp-page-body {\n  padding-top: 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.dshpp-sec {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.dshpp-sec[hidden] {\n  display: none;\n}\n\n/* \u5361\u7247\uFF1ADSH \u7684 layer-1 \u9762\u677F */\n.dshpp-page .dshpp-card,\n.dshpp-page section.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  border-radius: var(--dsw-radius-md, 10px);\n  background: var(--dshpp-bg);\n  padding: 16px 18px;\n  margin: 0;\n  min-width: 0;\n}\n.dshpp-page .dshpp-card > h3:first-child,\n.dshpp-page section.dshpp-panel > h3:first-child {\n  margin: 0 0 12px;\n  font-size: 1em;\n  font-weight: 600;\n}\n.dshpp-page .dshpp-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n/* \u5B57\u6BB5\u884C\uFF1A\u5DE6\u6807\u9898\u53F3\u63A7\u4EF6\uFF1B\u7A84\u5C4F\u81EA\u52A8\u6362\u884C */\n.dshpp-page .dshpp-field {\n  display: grid;\n  grid-template-columns: minmax(120px, 190px) 1fr;\n  gap: 8px 14px;\n  align-items: center;\n}\n.dshpp-page .dshpp-field > .dshpp-field-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.92em;\n  color: var(--dshpp-fg);\n}\n.dshpp-page .dshpp-field > .dshpp-field-body {\n  min-width: 0;\n}\n@container purge-page (max-width: 640px) {\n  .dshpp-page .dshpp-field {\n    grid-template-columns: 1fr;\n  }\n}\n\n.dshpp-page .dshpp-muted,\n.dshpp-page .dshpp-hint {\n  color: var(--dshpp-mute) !important;\n  font-size: 0.86em !important;\n  line-height: 1.6;\n  margin: 0;\n}\n\n.dshpp-page .dshpp-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  min-width: 0;\n}\n.dshpp-page input,\n.dshpp-page select,\n.dshpp-page textarea {\n  font: inherit;\n  color: var(--dshpp-fg);\n  background: var(--dshpp-bg-2);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  padding: 7px 10px;\n  max-width: 100%;\n}\n.dshpp-page input:focus-visible,\n.dshpp-page select:focus-visible,\n.dshpp-page textarea:focus-visible {\n  outline: 2px solid color-mix(in srgb, var(--dshpp-accent) 55%, transparent);\n  outline-offset: 1px;\n}\n.dshpp-page textarea {\n  width: 100%;\n  min-height: 72px;\n  resize: vertical;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 0.86em;\n  line-height: 1.6;\n}\n.dshpp-page textarea.dshpp-area-main {\n  min-height: 240px;\n}\n.dshpp-page textarea.dshpp-area-compact {\n  min-height: 110px;\n}\n.dshpp-page textarea.dshpp-textarea-compact {\n  min-height: 68px;\n}\n.dshpp-page textarea.dshpp-module-editor {\n  min-height: 160px;\n}\n\n.dshpp-page .dshpp-btn {\n  font: inherit;\n  font-size: 0.9em;\n  border-radius: 8px;\n  padding: 6px 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  color: var(--dshpp-fg);\n  cursor: pointer;\n  white-space: nowrap;\n}\n.dshpp-page .dshpp-btn:hover:not(:disabled) {\n  border-color: var(--dshpp-line-strong);\n}\n.dshpp-page .dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n/* \u4E3B\u6309\u94AE\uFF1A\u4E0D\u8981\u7528 brand-primary \u5F53\u5E95\u8272\u2014\u2014\u6DF1\u8272\u6A21\u5F0F\u4E0B\u5B83\u662F\u9AD8\u4EAE\u6587\u5B57\u8272\uFF0C\n   \u76F4\u63A5\u94FA\u6210\u80CC\u666F\u5C31\u6210\u4E86"\u767D\u5E95\u767D\u5B57"\u7684\u65B9\u5757\u3002\u8FD9\u91CC\u7528\u56FA\u5B9A\u7684\u5B9E\u5FC3\u7EFF + \u767D\u5B57\u3002 */\n.dshpp-page {\n  --dshpp-solid: #2f6b4f;\n  --dshpp-solid-hover: #3a8260;\n  --dshpp-solid-danger: #a63b3b;\n  --dshpp-solid-danger-hover: #bd4747;\n}\n.dshpp-page .dshpp-btn-primary {\n  background: var(--dshpp-solid);\n  border-color: var(--dshpp-solid);\n  color: #fff;\n  font-weight: 600;\n}\n.dshpp-page .dshpp-btn-primary:hover:not(:disabled) {\n  background: var(--dshpp-solid-hover);\n  border-color: var(--dshpp-solid-hover);\n}\n.dshpp-page .dshpp-btn-solid-danger {\n  background: var(--dshpp-solid-danger);\n  border-color: var(--dshpp-solid-danger);\n  color: #fff;\n}\n.dshpp-page .dshpp-btn-solid-danger:hover:not(:disabled) {\n  background: var(--dshpp-solid-danger-hover);\n  border-color: var(--dshpp-solid-danger-hover);\n}\n.dshpp-page .dshpp-btn-danger {\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);\n}\n.dshpp-page .dshpp-btn-tiny {\n  padding: 3px 8px;\n  font-size: 0.82em;\n}\n\n.dshpp-page .dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 8px;\n  border-radius: 999px;\n  font-size: 0.8em;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n}\n.dshpp-page .dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 35%, transparent);\n}\n.dshpp-page .dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 35%, transparent);\n}\n.dshpp-page .dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);\n}\n\n.dshpp-page .dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.86em;\n}\n.dshpp-page .dshpp-table th,\n.dshpp-page .dshpp-table td {\n  text-align: left;\n  padding: 7px 10px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: top;\n  overflow-wrap: anywhere;\n}\n.dshpp-page .dshpp-table th {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  font-size: 0.95em;\n}\n.dshpp-page .dshpp-group-h {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  width: 100%;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  padding: 8px 0;\n  cursor: pointer;\n}\n.dshpp-page .dshpp-count {\n  color: var(--dshpp-mute);\n  font-size: 0.85em;\n}\n\n/* \u6F14\u7EC3\u53F0\u5360\u6EE1\u5269\u4F59\u9AD8\u5EA6 */\n.dshpp-page-drill {\n  min-height: 60vh;\n}\n.dshpp-page-drill .rt-dock.rt-embedded {\n  width: 100%;\n  min-width: 0;\n}\n\n.dshpp-page-foot {\n  margin-top: 28px;\n  padding-top: 14px;\n  border-top: 1px solid var(--dshpp-line);\n  font-size: 0.8em;\n  color: var(--dshpp-mute);\n}\n\n/* \u540D\u8BCD\u89E3\u91CA\uFF1A\u6807\u9898\u540E\u9762\u7684\u5C0F\u95EE\u53F7 */\n.dshpp-help {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n.dshpp-help-btn {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 0.85em;\n  line-height: 1;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  border: 1px solid var(--dshpp-line);\n  cursor: help;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n}\n.dshpp-help-btn:hover,\n.dshpp-help-btn[aria-expanded="true"] {\n  color: var(--dshpp-fg);\n  border-color: var(--dshpp-line-strong);\n  background: var(--dshpp-bg-2);\n}\n.dshpp-tip {\n  position: absolute;\n  left: 0;\n  top: calc(100% + 6px);\n  z-index: 2147483000;\n  width: max-content;\n  max-width: min(340px, 70vw);\n  padding: 9px 11px;\n  border-radius: 8px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-overlay, canvas);\n  color: var(--dshpp-fg);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);\n  font-size: 0.82em;\n  line-height: 1.6;\n  white-space: normal;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.dshpp-tip b {\n  font-weight: 600;\n}\n\n.dshpp-page .dshpp-warn {\n  margin: 10px 0 0;\n  padding: 8px 12px;\n  border-radius: 8px;\n  border: 1px solid color-mix(in srgb, var(--dshpp-warn) 45%, transparent);\n  color: var(--dshpp-warn);\n  background: color-mix(in srgb, var(--dshpp-warn) 10%, transparent);\n  font-size: 0.86em;\n}\n\n/* \u64CD\u4F5C\u6761\uFF1A\u6700\u5E38\u7528\u7684\u300C\u5E94\u7528\u300D\u56FA\u5B9A\u5728\u5185\u5BB9\u533A\u9876\u90E8 */\n.dshpp-page .dshpp-actions {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 0 12px;\n  margin: -4px 0 6px;\n  background: linear-gradient(\n    var(--dsw-alias-bg-base, canvas) 78%,\n    transparent\n  );\n  backdrop-filter: blur(2px);\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-page .dshpp-actions .dshpp-pill {\n  margin-left: auto;\n}\n\n/* \u6307\u6807\uFF1A\u4E09\u5217\u7D27\u51D1 */\n.dshpp-page .dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));\n  gap: 10px;\n  margin: 4px 0 2px;\n}\n.dshpp-page .dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  padding: 10px 12px;\n  background: var(--dshpp-bg-2);\n  min-width: 0;\n}\n.dshpp-page .dshpp-metric b {\n  display: block;\n  font-size: 1.05em;\n  font-weight: 600;\n  margin-bottom: 2px;\n  overflow-wrap: anywhere;\n}\n.dshpp-page .dshpp-metric span {\n  color: var(--dshpp-mute);\n  font-size: 0.82em;\n}\n\n/* \u6298\u53E0\u5757\uFF1A\u8865\u4E01\u660E\u7EC6 / \u7EF4\u62A4 / \u81EA\u68C0 */\n.dshpp-page .dshpp-fold,\n.dshpp-page .dshpp-fold-inline {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  background: var(--dshpp-bg);\n  padding: 0 12px;\n}\n.dshpp-page .dshpp-fold > summary,\n.dshpp-page .dshpp-fold-inline > summary {\n  cursor: pointer;\n  padding: 10px 0;\n  font-size: 0.92em;\n  color: var(--dshpp-fg);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.dshpp-page .dshpp-fold > summary::-webkit-details-marker,\n.dshpp-page .dshpp-fold-inline > summary::-webkit-details-marker {\n  display: none;\n}\n.dshpp-page .dshpp-fold > summary::before,\n.dshpp-page .dshpp-fold-inline > summary::before {\n  content: "\u25B8";\n  color: var(--dshpp-mute);\n  font-size: 0.9em;\n  transition: transform 0.12s ease;\n}\n.dshpp-page .dshpp-fold[open] > summary::before,\n.dshpp-page .dshpp-fold-inline[open] > summary::before {\n  transform: rotate(90deg);\n}\n.dshpp-page .dshpp-fold > summary b,\n.dshpp-page .dshpp-fold-inline > summary b {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  margin-left: auto;\n}\n\n/* \u72B6\u6001\u884C\uFF08\u81EA\u68C0 / \u5F3A\u5316\u6BB5\uFF09 */\n.dshpp-page .dshpp-line {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 6px 0;\n}\n.dshpp-page .dshpp-line + .dshpp-line {\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-page .dshpp-line-main {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 0.92em;\n  min-width: 0;\n}\n.dshpp-page .dshpp-line-main b {\n  font-weight: 600;\n}\n.dshpp-page .dshpp-fold-inline {\n  border: 0;\n  padding: 0;\n  background: transparent;\n}\n.dshpp-page .dshpp-fold-inline > summary {\n  padding: 2px 0;\n  color: var(--dshpp-mute);\n  font-size: 0.86em;\n}\n.dshpp-page .dshpp-fold-inline[open] {\n  flex-basis: 100%;\n}\n\n/* \u9010\u5C42\u81EA\u68C0\uFF1A\u4E24\u5217/\u591A\u5217\u7F51\u683C\uFF0C\u4E0D\u518D\u4E00\u6761\u4E00\u884C */\n.dshpp-page .dshpp-checks {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 2px 14px;\n  padding: 6px 0 10px;\n}\n.dshpp-page .dshpp-check {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.84em;\n  min-width: 0;\n  padding: 2px 0;\n}\n.dshpp-page .dshpp-check.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-page .dshpp-check-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n.dshpp-page .dshpp-check-val {\n  margin-left: auto;\n  color: var(--dshpp-mute);\n  font-variant-numeric: tabular-nums;\n}\n\n/* \u72B6\u6001\u9875 hero\uFF1A\u4E00\u773C\u770B\u5230"\u73B0\u5728\u4EC0\u4E48\u72B6\u6001\u3001\u4E0B\u4E00\u6B65\u70B9\u54EA" */\n.dshpp-page .dshpp-hero {\n  border: 1px solid var(--dshpp-line);\n  border-radius: var(--dsw-radius-md, 10px);\n  background: var(--dshpp-bg);\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.dshpp-page .dshpp-hero-state {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 1.02em;\n  min-width: 0;\n}\n.dshpp-page .dshpp-hero-state b {\n  font-weight: 600;\n}\n.dshpp-page .dshpp-hero-sub {\n  margin-left: auto;\n  color: var(--dshpp-mute);\n  font-size: 0.82em;\n}\n.dshpp-page .dshpp-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.dshpp-page .dshpp-btn-lead {\n  padding: 9px 20px;\n  font-size: 0.98em;\n  font-weight: 600;\n  border-radius: 10px;\n}\n.dshpp-page .dshpp-hero-hint {\n  margin: 0;\n  color: var(--dshpp-mute);\n  font-size: 0.84em;\n  line-height: 1.6;\n}\n.dshpp-check.is-warn {\n  color: var(--dshpp-warn);\n}\n\n.dshpp-page .dshpp-probe-msg {\n  margin: 6px 0 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px dashed var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  font-size: 0.82em;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n@container purge-page (max-width: 520px) {\n  .dshpp-page-head {\n    gap: 8px;\n  }\n  .dshpp-page-tabs {\n    gap: 0;\n  }\n  .dshpp-page-tabs button {\n    flex: 1 0 auto;\n    padding-inline: 6px;\n    min-height: 44px;\n  }\n  .dshpp-page-body {\n    padding-top: 12px;\n  }\n  .dshpp-sec {\n    gap: 12px;\n  }\n  .dshpp-page :is(.dshpp-card, section.dshpp-panel, .dshpp-hero) {\n    padding: 12px;\n  }\n  .dshpp-strip {\n    column-gap: 12px;\n  }\n  .dshpp-page :is(.dshpp-row, .dshpp-sub, .dshpp-hero-state) {\n    flex-wrap: wrap;\n  }\n  .dshpp-page :is(input, select, textarea) {\n    max-width: 100%;\n    min-width: 0;\n  }\n  .dshpp-page .dshpp-table {\n    table-layout: fixed;\n    overflow-wrap: anywhere;\n  }\n}\n\n/* The detail route owns scrolling; the sidebar owns its own viewport. */\n.dshpp-detail-settings .dshpp-page {\n  height: auto;\n  overflow: visible;\n  padding-inline: 0;\n}\n\n/* \u2500\u2500 \u72B6\u6001\u9875\u91CD\u6392\uFF081.7.18\uFF09\uFF1A\u5065\u5EB7\u5EA6 / \u8865\u4E01\u7EC4\u5F00\u5173 / \u8FC7\u6EE4 / \u5199\u5165\u6D41\u7A0B \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n.dshpp-scan {\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 12px;\n  padding: 6px 2px;\n  cursor: pointer;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n  white-space: nowrap;\n}\n.dshpp-scan:hover {\n  color: var(--dshpp-fg);\n}\n.dshpp-scan:disabled {\n  cursor: default;\n  opacity: 0.55;\n}\n\n.dshpp-health {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 14px 16px;\n  margin-top: 12px;\n  background: var(--dshpp-bg);\n  min-width: 0;\n}\n.dshpp-health-top {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.dshpp-health-big {\n  font-size: 26px;\n  font-weight: 660;\n  letter-spacing: -0.3px;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-health-big small {\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--dshpp-mute);\n  letter-spacing: 0;\n}\n.dshpp-health-verdict {\n  font-size: 12.5px;\n  color: var(--dshpp-mute);\n  min-width: 0;\n}\n.dshpp-bar {\n  display: flex;\n  height: 7px;\n  border-radius: 99px;\n  overflow: hidden;\n  background: var(--dshpp-bg-2);\n  margin: 10px 0 12px;\n}\n.dshpp-bar i {\n  display: block;\n  height: 100%;\n}\n.dshpp-bar .is-ok {\n  background: var(--dshpp-ok);\n}\n.dshpp-bar .is-wait {\n  background: var(--dshpp-warn);\n}\n.dshpp-bar .is-off {\n  background: var(--dshpp-mute);\n  opacity: 0.45;\n}\n.dshpp-tiles {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 10px;\n}\n.dshpp-tile {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  padding: 8px 11px;\n  background: var(--dshpp-bg-2);\n  min-width: 0;\n}\n.dshpp-tile.is-na {\n  border-style: dashed;\n}\n.dshpp-tile-k {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n  white-space: nowrap;\n}\n.dshpp-tile-v {\n  margin-top: 2px;\n  font-size: 18px;\n  font-weight: 640;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-tile.is-ok .dshpp-tile-v {\n  color: var(--dshpp-ok);\n}\n.dshpp-tile.is-wait .dshpp-tile-v {\n  color: var(--dshpp-warn);\n}\n.dshpp-tile.is-off .dshpp-tile-v,\n.dshpp-tile.is-na .dshpp-tile-v {\n  color: var(--dshpp-mute);\n}\n\n.dshpp-switches {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n  margin-top: 12px;\n}\n.dshpp-sw {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 12px 14px;\n  background: var(--dshpp-bg);\n  min-width: 0;\n}\n.dshpp-sw.is-on {\n  box-shadow: inset 3px 0 0 var(--dshpp-accent);\n}\n.dshpp-sw-h {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.dshpp-sw-t {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-weight: 600;\n  min-width: 0;\n}\n.dshpp-sw-d {\n  margin: 6px 0 8px;\n  font-size: 12.5px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n}\n.dshpp-sw-f {\n  display: flex;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.dshpp-chip {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  padding: 2px 8px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-chip.is-on {\n  color: var(--dshpp-accent);\n  border-color: currentColor;\n}\n.dshpp-track {\n  position: relative;\n  width: 42px;\n  height: 24px;\n  flex: none;\n  padding: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  background: var(--dshpp-bg-2);\n  cursor: pointer;\n}\n.dshpp-track.is-on {\n  background: var(--dshpp-accent);\n  border-color: var(--dshpp-accent);\n}\n.dshpp-track:disabled {\n  cursor: default;\n  opacity: 0.55;\n}\n.dshpp-knob {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 18px;\n  height: 18px;\n  border-radius: 99px;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);\n  transition: transform 0.15s ease;\n}\n.dshpp-track.is-on .dshpp-knob {\n  transform: translateX(18px);\n}\n.dshpp-sw-note {\n  margin: 6px 0 0;\n  font-size: 12.5px;\n  color: var(--dshpp-ok);\n}\n.dshpp-sw-note.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-sw-hint {\n  margin: 6px 2px 0;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-filter {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  margin: 10px 0 8px;\n}\n.dshpp-fbtn {\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--dshpp-mute);\n  border-radius: 99px;\n  padding: 4px 10px;\n  min-height: 32px;\n  font: inherit;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.dshpp-fbtn:hover {\n  background: var(--dshpp-bg-2);\n}\n.dshpp-fbtn.is-cur {\n  color: var(--dshpp-accent);\n  border-color: currentColor;\n  background: color-mix(in srgb, var(--dshpp-accent) 10%, transparent);\n}\n.dshpp-fbtn-n {\n  margin-left: 5px;\n  opacity: 0.7;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-filter-hint {\n  margin-left: auto;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-caret {\n  width: 12px;\n  flex: none;\n  color: var(--dshpp-mute);\n  font-size: 10px;\n}\n.dshpp-group-chips {\n  margin-left: auto;\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n}\n.dshpp-group-notes {\n  margin: 0;\n  padding: 0 12px 8px 30px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-row-note {\n  display: block;\n  margin-top: 1px;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-flow {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 13px 15px;\n  margin-top: 12px;\n  background: var(--dshpp-bg);\n}\n.dshpp-flow h4 {\n  margin: 0 0 10px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.dshpp-steps {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n.dshpp-step {\n  display: flex;\n  gap: 9px;\n  min-width: 0;\n}\n.dshpp-step-no {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  display: grid;\n  place-items: center;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-step b {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.dshpp-step span {\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-flow-foot {\n  margin: 10px 0 0;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n\n/* \u7A84\u5C4F\uFF1A\u4E24\u5217 \u2192 \u5355\u5217\uFF0C\u56DB\u683C \u2192 2\xD72\uFF0C\u5F00\u5173\u52A0\u5927\u89E6\u6478\u76EE\u6807 */\n@container purge-page (max-width: 640px) {\n  .dshpp-health-big {\n    font-size: 22px;\n  }\n  .dshpp-tiles {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .dshpp-switches {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-steps {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-filter-hint {\n    display: none;\n  }\n  .dshpp-track {\n    width: 46px;\n    height: 26px;\n  }\n  .dshpp-knob {\n    width: 20px;\n    height: 20px;\n  }\n  .dshpp-track.is-on .dshpp-knob {\n    transform: translateX(20px);\n  }\n  .dshpp-group-notes {\n    padding-left: 12px;\n  }\n  /* \u7A84\u5C4F\uFF1A\u7EC4\u5934\u5141\u8BB8\u6362\u884C\uFF0C\u72B6\u6001\u80F6\u56CA\u72EC\u5360\u4E00\u884C\uFF0C\u5426\u5219\u53EA\u4F1A\u9732\u51FA\u7B2C\u4E00\u4E2A */\n  .dshpp-group-h {\n    flex-wrap: wrap;\n    row-gap: 4px;\n  }\n  .dshpp-group-chips {\n    flex: 1 0 100%;\n    margin-left: 0;\n    justify-content: flex-start;\n  }\n  .dshpp-group-h {\n    justify-content: flex-start;\n    column-gap: 8px;\n  }\n  .dshpp-group-h .dshpp-count {\n    margin-left: auto;\n  }\n  /* \u4E09\u5217\u8868\u683C\u5728 360px \u4F1A\u9876\u7834\u5BB9\u5668\uFF1A\u56FA\u5B9A\u5217\u5BBD + \u5141\u8BB8\u72B6\u6001\u8BCD\u6362\u884C */\n  .dshpp-page .dshpp-table {\n    width: 100%;\n    table-layout: fixed;\n  }\n  .dshpp-page .dshpp-table :is(th, td):first-child {\n    width: 44px;\n  }\n  .dshpp-page .dshpp-table :is(th, td):last-child {\n    width: 88px;\n  }\n  .dshpp-page .dshpp-table .dshpp-pill {\n    white-space: normal;\n    text-align: center;\n  }\n  .dshpp-sw-d,\n  .dshpp-sw-hint,\n  .dshpp-group-notes {\n    overflow-wrap: anywhere;\n  }\n}\n\n@container purge-page (max-width: 400px) {\n  .dshpp-tile-k {\n    white-space: normal;\n  }\n  .dshpp-fbtn {\n    padding: 4px 8px;\n    font-size: 12px;\n  }\n  .dshpp-sw {\n    padding: 11px 12px;\n  }\n  .dshpp-health {\n    padding: 12px;\n  }\n}\n\n/* \u8865\u4E01\u660E\u7EC6\u6539\u6210\u5E38\u663E\u533A\u5757\uFF08\u4E0D\u518D\u662F\u6298\u53E0\u58F3\uFF09 */\n.dshpp-fold.is-open {\n  display: block;\n}\n.dshpp-fold-t {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin: 18px 0 6px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.dshpp-fold-n {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n\n/* \u2500\u2500 \u89C6\u89C9\u5BF9\u9F50\u6837\u7A3F\uFF081.7.18\uFF09\uFF1A\u6570\u5B57\u3001\u95F4\u8DDD\u3001\u5706\u89D2\u3001\u989C\u8272\u7EDF\u4E00\u5230\u540C\u4E00\u5957\u523B\u5EA6 \u2500\u2500\u2500\u2500\u2500\u2500\n   DSH \u81EA\u8EAB\u7684 brand \u8272\u662F\u5355\u8272\u9ED1\u767D\uFF0C\u6837\u7A3F\u7528\u7684\u662F\u54C1\u724C\u84DD/\u7EFF\uFF1B\u8FD9\u91CC\u53EA\u5728\u672C\u9875\u8303\u56F4\u5185\n   \u8986\u76D6\uFF0C\u907F\u514D\u5F71\u54CD\u9762\u677F\u5176\u5B83\u533A\u5757\u3002 */\n.dshpp-page {\n  --pg-accent: #2563eb;\n  --pg-ok: #15803d;\n  --pg-warn: #b45309;\n}\n\n/* \u6807\u9898\u884C\uFF1A\u9875\u9762\u540D + \u64CD\u4F5C\u7EC4 + \u626B\u63CF\u65F6\u95F4 */\n.dshpp-status-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin: 2px 0 16px;\n}\n.dshpp-status-title {\n  margin: 0;\n  font-size: 19px;\n  font-weight: 650;\n  letter-spacing: -0.2px;\n}\n.dshpp-status-ops {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-status-note {\n  margin: -8px 0 12px;\n  font-size: 12.5px;\n  color: var(--dshpp-mute);\n}\n\n/* \u6309\u94AE\uFF1A\u6837\u7A3F\u7684 9px \u5706\u89D2 / 13px \u5B57 / \u4E3B\u6309\u94AE\u53CD\u8272 */\n.dshpp-page .dshpp-btn {\n  font-size: 13px;\n  padding: 7px 13px;\n  border-radius: 9px;\n  line-height: 1.2;\n}\n.dshpp-page .dshpp-btn.dshpp-btn-apply {\n  background: var(--dshpp-fg);\n  border-color: var(--dshpp-fg);\n  color: var(--dshpp-bg, #fff);\n  font-weight: 560;\n}\n.dshpp-page .dshpp-btn.dshpp-btn-apply:not(:disabled):hover {\n  opacity: 0.88;\n}\n\n/* \u5065\u5EB7\u5EA6\uFF1A\u4E3B\u6570\u5B57\u4E0E\u56DB\u683C */\n.dshpp-health {\n  padding: 18px 20px;\n  border-radius: 12px;\n}\n.dshpp-health-big {\n  font-size: 30px;\n  font-weight: 680;\n}\n.dshpp-health-big small {\n  font-size: 15px;\n}\n.dshpp-tile {\n  padding: 10px 12px;\n}\n.dshpp-tile-k {\n  font-size: 11.5px;\n}\n.dshpp-tile-v {\n  font-size: 19px;\n  font-weight: 640;\n}\n\n/* \u5F00\u5173\uFF1A\u54C1\u724C\u84DD\u800C\u4E0D\u662F\u5355\u8272\u9ED1 */\n.dshpp-sw {\n  padding: 15px 17px;\n  border-radius: 12px;\n}\n.dshpp-sw-t {\n  font-size: 14px;\n}\n.dshpp-sw-d {\n  font-size: 12.5px;\n}\n.dshpp-chip {\n  font-size: 11.5px;\n  padding: 2px 8px;\n}\n.dshpp-track.is-on {\n  background: var(--pg-accent);\n  border-color: var(--pg-accent);\n}\n\n/* \u8FC7\u6EE4\u6761\uFF1A\u9009\u4E2D\u6001\u7528\u6837\u7A3F\u7684\u84DD\u8272\u63CF\u8FB9 + \u6D45\u5E95 */\n.dshpp-fbtn {\n  font-size: 12.5px;\n}\n.dshpp-fbtn.is-cur {\n  color: var(--pg-accent);\n  border-color: var(--pg-accent);\n  background: color-mix(in srgb, var(--pg-accent) 10%, transparent);\n}\n\n/* \u660E\u7EC6\u8868\uFF1A13px \u6B63\u6587\u300111.5px \u72B6\u6001\u80F6\u56CA */\n.dshpp-page .dshpp-table {\n  font-size: 13px;\n}\n.dshpp-page .dshpp-table th {\n  font-size: 11.5px;\n  letter-spacing: 0.03em;\n  padding: 7px 15px;\n}\n.dshpp-page .dshpp-table td {\n  padding: 7px 15px;\n}\n.dshpp-page .dshpp-pill {\n  font-size: 11.5px;\n  padding: 2px 8px;\n}\n.dshpp-caret {\n  font-size: 10px;\n}\n.dshpp-group-notes {\n  font-size: 11.5px;\n}\n\n/* \u5199\u5165\u6D41\u7A0B */\n.dshpp-flow {\n  padding: 16px 18px;\n  border-radius: 12px;\n}\n.dshpp-flow h4 {\n  font-size: 13.5px;\n}\n.dshpp-step b {\n  font-size: 13px;\n}\n.dshpp-step span {\n  font-size: 12.5px;\n}\n\n/* \u7EF4\u62A4\u533A\u5934\u90E8\u7684\u7248\u672C\u53F7 */\n.dshpp-maint-head {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.dshpp-maint-head h3 {\n  margin: 0;\n}\n.dshpp-maint-ver {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n}\n.dshpp-maint-ver b {\n  font-weight: 600;\n  color: var(--pg-ok);\n  border: 1px solid color-mix(in srgb, var(--pg-ok) 40%, transparent);\n  border-radius: 99px;\n  padding: 0 6px;\n  font-size: 11px;\n}\n\n/* \u660E\u7EC6\u8868\u7B2C\u4E8C\u884C\uFF1A\u82F1\u6587\u6807\u8BC6\u7B26\uFF08\u5BF9\u9F50\u6837\u7A3F\u7684\u4E24\u884C\u7ED3\u6784\uFF09 */\n.dshpp-row-en {\n  display: block;\n  margin-top: 1px;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  letter-spacing: 0.01em;\n}\n\n/* \u2500\u2500 \u5E03\u5C40\u6536\u53E3\u4E0E\u6A21\u5757\u5316\u589E\u5F3A UI\uFF081.8.x\uFF09 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n.dshpp-page-shell {\n  width: 100%;\n  max-width: 980px;\n  margin: 0 auto;\n  min-width: 0;\n}\n.dshpp-detail-settings .dshpp-page-shell {\n  max-width: none;\n}\n\n.dshpp-page .dshpp-card,\n.dshpp-page section.dshpp-panel {\n  border-radius: 12px;\n  padding: 18px 20px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.dshpp-card-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n.dshpp-card-title-wrap {\n  min-width: 0;\n  flex: 1 1 260px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.dshpp-card-title-wrap h3 {\n  margin: 0;\n  font-size: 15.5px;\n  font-weight: 640;\n}\n\n.dshpp-page .dshpp-btn.dshpp-btn-solid-danger {\n  background: transparent;\n  border-color: color-mix(in srgb, var(--dshpp-bad) 45%, var(--dshpp-line));\n  color: var(--dshpp-bad);\n}\n.dshpp-page .dshpp-btn.dshpp-btn-solid-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dshpp-bad) 10%, transparent);\n  border-color: var(--dshpp-bad);\n}\n\n/* \u6CE8\u5165\u4E0E\u5206\u5C42\u8BBE\u7F6E\u5361 */\n.dshpp-composer-settings h4 {\n  margin: 0;\n  font-size: 13.5px;\n  font-weight: 600;\n}\n.dshpp-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  background: var(--dshpp-bg);\n  font-size: 13px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease;\n}\n.dshpp-setting-row:hover {\n  border-color: var(--dshpp-line-strong);\n  background: var(--dshpp-bg-2);\n}\n.dshpp-setting-row.is-master {\n  background: var(--dshpp-bg-2);\n  font-weight: 600;\n}\n.dshpp-page .dshpp-setting-row input[type="checkbox"][role="switch"] {\n  appearance: none;\n  -webkit-appearance: none;\n  position: relative;\n  width: 40px;\n  height: 22px;\n  flex: none;\n  margin: 0;\n  padding: 0;\n  border-radius: 99px;\n  border: 1px solid var(--dshpp-line-strong);\n  background: var(--dshpp-bg-2);\n  cursor: pointer;\n  transition: background 0.15s ease, border-color 0.15s ease;\n}\n.dshpp-page .dshpp-setting-row input[type="checkbox"][role="switch"]::before {\n  content: "";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 16px;\n  height: 16px;\n  border-radius: 99px;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);\n  transform: translateX(0);\n  transition: transform 0.15s ease;\n}\n.dshpp-page .dshpp-setting-row input[type="checkbox"][role="switch"]:checked {\n  background: var(--pg-accent, #2563eb);\n  border-color: var(--pg-accent, #2563eb);\n}\n.dshpp-page .dshpp-setting-row input[type="checkbox"][role="switch"]:checked::before {\n  transform: translateX(18px);\n  background: #fff;\n}\n.dshpp-page .dshpp-setting-row input[type="checkbox"][role="switch"]:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.dshpp-inject-block {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.dshpp-setting-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n.dshpp-inject-lists {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n}\n.dshpp-inject-list-item {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n}\n\n/* \u6A21\u5757\u5316\u589E\u5F3A\u4E0E\u81EA\u5B9A\u4E49\u6CE8\u5165 */\n.dshpp-mod-head-ops {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-mod-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding-bottom: 4px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-mod-filters {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex-wrap: wrap;\n}\n.dshpp-mod-notice {\n  margin-top: -2px;\n}\n\n.dshpp-mod-editor {\n  border: 1px solid color-mix(in srgb, var(--pg-accent, #2563eb) 38%, var(--dshpp-line));\n  border-radius: 10px;\n  background: var(--dshpp-bg-2);\n  padding: 14px 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.dshpp-mod-editor-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.dshpp-mod-editor-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);\n  gap: 10px;\n}\n.dshpp-mod-field {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  min-width: 0;\n  font-size: 12.5px;\n}\n.dshpp-mod-field > span {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n}\n.dshpp-slot-seg {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 4px;\n  padding: 3px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 9px;\n  background: var(--dshpp-bg);\n}\n.dshpp-slot-seg button {\n  appearance: none;\n  border: 0;\n  border-radius: 6px;\n  padding: 6px 8px;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.dshpp-slot-seg button.is-on {\n  background: color-mix(in srgb, var(--pg-accent, #2563eb) 14%, transparent);\n  color: var(--pg-accent, #2563eb);\n  font-weight: 600;\n}\n.dshpp-mod-editor-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.dshpp-check-inline {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n\n.dshpp-mod-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px;\n}\n.dshpp-mod-card {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  padding: 12px 14px;\n  background: var(--dshpp-bg);\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n  transition: border-color 0.15s ease, background 0.15s ease;\n}\n.dshpp-mod-card.is-on {\n  border-color: color-mix(in srgb, var(--pg-accent, #2563eb) 42%, var(--dshpp-line));\n  box-shadow: inset 3px 0 0 var(--pg-accent, #2563eb);\n  background: color-mix(in srgb, var(--pg-accent, #2563eb) 4%, var(--dshpp-bg));\n}\n.dshpp-mod-top {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 10px;\n}\n.dshpp-mod-meta {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n.dshpp-mod-name {\n  font-size: 13.5px;\n  font-weight: 620;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n.dshpp-mod-badges {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  flex-wrap: wrap;\n}\n.dshpp-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 7px;\n  border-radius: 99px;\n  font-size: 11px;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n  background: var(--dshpp-bg-2);\n}\n.dshpp-badge.is-custom {\n  color: var(--pg-accent, #2563eb);\n  border-color: color-mix(in srgb, var(--pg-accent, #2563eb) 35%, var(--dshpp-line));\n  background: color-mix(in srgb, var(--pg-accent, #2563eb) 8%, transparent);\n}\n.dshpp-badge.is-tok {\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n.dshpp-mod-desc {\n  margin: 0;\n  font-size: 12.5px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n}\n.dshpp-mod-foot {\n  margin-top: auto;\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-mod-preview {\n  flex: 1 1 100%;\n  min-width: 0;\n}\n.dshpp-mod-preview > summary {\n  cursor: pointer;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  user-select: none;\n}\n.dshpp-mod-preview > pre {\n  margin: 6px 0 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11.5px;\n  line-height: 1.5;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  max-height: 180px;\n  overflow: auto;\n}\n.dshpp-mod-actions {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin-left: auto;\n}\n.dshpp-mod-empty {\n  padding: 12px 0;\n  text-align: center;\n}\n.dshpp-mod-summary-body {\n  padding: 4px 0 2px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 12.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-mod-summary-body p {\n  margin: 0;\n}\n\n@container purge-page (max-width: 680px) {\n  .dshpp-mod-grid,\n  .dshpp-mod-editor-grid,\n  .dshpp-setting-grid,\n  .dshpp-inject-lists {\n    grid-template-columns: 1fr;\n  }\n}\n';
 
 // src/shared/runtime-error.js
 function runtimeRepairDetails(report) {
@@ -9336,10 +9336,50 @@ var zh = {
   "inject.enabled": "\u542F\u7528\u6CE8\u5165",
   "inject.layers": "\u5206\u5C42\u5F00\u5173",
   "inject.layersHint": "\u5DF2\u5206\u5C42\u914D\u7F6E\u3002\u672A\u5199\u5165\u7684\u5C42\u4FDD\u6301\u5F00\u542F\u3002",
-  "inject.layersUnset": "\u5F53\u524D\u672A\u5206\u5C42\u914D\u7F6E\uFF1A\u4E09\u5C42\u90FD\u8DDF\u968F\u4E0A\u9762\u7684\u603B\u5F00\u5173\u3002\u6539\u52A8\u4EFB\u610F\u4E00\u5C42\u540E\u751F\u6548\u3002",
+  "inject.layersUnset": "\u5F53\u524D\u672A\u5206\u5C42\u914D\u7F6E\uFF1A\u5404\u5C42\u90FD\u8DDF\u968F\u4E0A\u9762\u7684\u603B\u5F00\u5173\u3002\u6539\u52A8\u4EFB\u610F\u4E00\u5C42\u540E\u751F\u6548\u3002",
   "inject.layer.main": "\u4E3B\u6CE8\u5165\uFF08prompt-inject.md\uFF09",
   "inject.layer.boost": "\u5C3E\u90E8\u5F3A\u5316\u6BB5",
   "inject.layer.protocol": "\u80FD\u529B\u534F\u8BAE\u8BF4\u660E",
+  "inject.layer.enhance": "\u6A21\u5757\u5316\u63D0\u793A\u8BCD\u589E\u5F3A",
+  "enhance.title": "\u63D0\u793A\u8BCD\u589E\u5F3A\u4E0E\u81EA\u5B9A\u4E49\u6A21\u5757",
+  "enhance.desc": "\u6309\u9700\u5F00\u542F\u5185\u7F6E\u5DE5\u7A0B\u589E\u5F3A\u6A21\u5757\uFF0C\u6216\u65B0\u5EFA\u591A\u4E2A\u81EA\u5B9A\u4E49\u63D0\u793A\u8BCD\u6A21\u5757\u7528\u4E8E\u8C03\u8BD5\u3002\u4FDD\u5B58\u540E\u4E0B\u4E00\u8F6E\u5BF9\u8BDD\u5373\u65F6\u751F\u6548\uFF0C\u65E0\u9700\u91CD\u542F\u3002",
+  "enhance.loading": "\u6B63\u5728\u8BFB\u53D6\u589E\u5F3A\u6A21\u5757\u2026",
+  "enhance.retry": "\u91CD\u65B0\u8BFB\u53D6\u6A21\u5757",
+  "enhance.readError": "\u8BFB\u53D6\u589E\u5F3A\u6A21\u5757\u5931\u8D25\uFF1A{error}",
+  "enhance.new": "+ \u65B0\u5EFA\u81EA\u5B9A\u4E49\u6A21\u5757",
+  "enhance.recommended": "\u63A8\u8350\u7EC4\u5408",
+  "enhance.clear": "\u5168\u90E8\u5173\u95ED",
+  "enhance.filter.all": "\u5168\u90E8",
+  "enhance.filter.builtin": "\u5185\u7F6E",
+  "enhance.filter.custom": "\u81EA\u5B9A\u4E49",
+  "enhance.filter.enabled": "\u5DF2\u542F\u7528",
+  "enhance.slot.head": "\u5934\u90E8",
+  "enhance.slot.tail": "\u5C3E\u90E8",
+  "enhance.source.builtin": "\u5185\u7F6E",
+  "enhance.source.custom": "\u81EA\u5B9A\u4E49",
+  "enhance.editor.create": "\u65B0\u5EFA\u81EA\u5B9A\u4E49\u6A21\u5757",
+  "enhance.editor.edit": "\u7F16\u8F91\u81EA\u5B9A\u4E49\u6A21\u5757",
+  "enhance.editor.title": "\u6A21\u5757\u540D\u79F0",
+  "enhance.editor.titlePlaceholder": "\u4F8B\u5982\uFF1A\u4E25\u683C\u7C7B\u578B\u68C0\u67E5 / \u8C03\u8BD5\u8F93\u51FA\u683C\u5F0F",
+  "enhance.editor.slot": "\u6CE8\u5165\u4F4D\u7F6E",
+  "enhance.editor.slotHead": "\u5934\u90E8 (Head \xB7 \u7F13\u5B58\u53CB\u597D)",
+  "enhance.editor.slotTail": "\u5C3E\u90E8 (Tail \xB7 \u7D27\u8D34\u8F93\u51FA)",
+  "enhance.editor.desc": "\u7B80\u77ED\u8BF4\u660E\uFF08\u53EF\u9009\uFF09",
+  "enhance.editor.descPlaceholder": "\u63CF\u8FF0\u8BE5\u6A21\u5757\u7684\u7528\u9014\uFF0C\u65B9\u4FBF\u533A\u5206\u591A\u4E2A\u8C03\u8BD5\u6A21\u5757",
+  "enhance.editor.content": "\u63D0\u793A\u8BCD\u5185\u5BB9",
+  "enhance.editor.contentPlaceholder": "\u8F93\u5165\u8981\u6CE8\u5165\u7684\u7CFB\u7EDF\u63D0\u793A\u8BCD\u7247\u6BB5\u2026",
+  "enhance.editor.enableNow": "\u4FDD\u5B58\u540E\u7ACB\u5373\u542F\u7528",
+  "enhance.editor.save": "\u4FDD\u5B58\u6A21\u5757",
+  "enhance.editor.cancel": "\u53D6\u6D88",
+  "enhance.preview": "\u67E5\u770B\u5185\u5BB9",
+  "enhance.edit": "\u7F16\u8F91",
+  "enhance.duplicate": "\u590D\u5236",
+  "enhance.delete": "\u5220\u9664",
+  "enhance.deleteConfirm": "\u786E\u5B9A\u5220\u9664\u81EA\u5B9A\u4E49\u6A21\u5757\u300C{title}\u300D\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002",
+  "enhance.empty": "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u6A21\u5757\u3002",
+  "enhance.emptyCustom": "\u8FD8\u6CA1\u6709\u81EA\u5B9A\u4E49\u6A21\u5757\u3002\u70B9\u51FB\u53F3\u4E0A\u89D2\u300C+ \u65B0\u5EFA\u81EA\u5B9A\u4E49\u6A21\u5757\u300D\u5373\u53EF\u521B\u5EFA\u591A\u4E2A\u3002",
+  "enhance.summary": "\u5F53\u524D\u6CE8\u5165\u987A\u5E8F\u4E0E\u751F\u6548\u9884\u89C8",
+  "enhance.budgetWarn": "\u5DF2\u542F\u7528\u6A21\u5757\u8F83\u591A\uFF08\u7EA6 {tokens} tokens\uFF09\uFF0C\u53EF\u80FD\u6324\u538B\u957F\u4EE3\u7801\u4E0A\u4E0B\u6587\u3002",
   "inject.presets": "\u6309\u9884\u8BBE\u6392\u9664",
   "inject.presetsHint": "\u586B\u9884\u8BBE ID\uFF08\u4E0D\u662F\u663E\u793A\u540D\uFF09\uFF0C\u9017\u53F7\u5206\u9694\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u6392\u9664\u3002",
   "inject.sessions": "\u6309\u4F1A\u8BDD\u6392\u9664",
@@ -9806,10 +9846,50 @@ var en = {
   "inject.enabled": "Enable injection",
   "inject.layers": "Per-layer switches",
   "inject.layersHint": "Layers are configured explicitly. Omitted layers stay on.",
-  "inject.layersUnset": "Not layer-configured yet: all three layers follow the master switch above. Changing any layer switches to per-layer mode.",
+  "inject.layersUnset": "Not layer-configured yet: all layers follow the master switch above. Changing any layer switches to per-layer mode.",
   "inject.layer.main": "Main inject (prompt-inject.md)",
   "inject.layer.boost": "Boost tail",
   "inject.layer.protocol": "Capability protocol",
+  "inject.layer.enhance": "Modular prompt enhancements",
+  "enhance.title": "Modular Prompt Enhancements & Custom Injects",
+  "enhance.desc": "Enable built-in engineering modules on demand or create multiple custom prompt modules for debugging. Changes take effect on the next turn without restarting.",
+  "enhance.loading": "Loading enhancement modules\u2026",
+  "enhance.retry": "Reload modules",
+  "enhance.readError": "Could not load enhancement modules: {error}",
+  "enhance.new": "+ New custom module",
+  "enhance.recommended": "Recommended",
+  "enhance.clear": "Disable all",
+  "enhance.filter.all": "All",
+  "enhance.filter.builtin": "Built-in",
+  "enhance.filter.custom": "Custom",
+  "enhance.filter.enabled": "Enabled",
+  "enhance.slot.head": "Head",
+  "enhance.slot.tail": "Tail",
+  "enhance.source.builtin": "Built-in",
+  "enhance.source.custom": "Custom",
+  "enhance.editor.create": "New custom module",
+  "enhance.editor.edit": "Edit custom module",
+  "enhance.editor.title": "Module title",
+  "enhance.editor.titlePlaceholder": "e.g. Strict Type Check / Debug Format",
+  "enhance.editor.slot": "Injection slot",
+  "enhance.editor.slotHead": "Head (prefix cache friendly)",
+  "enhance.editor.slotTail": "Tail (stronger recency)",
+  "enhance.editor.desc": "Short description (optional)",
+  "enhance.editor.descPlaceholder": "Describe what this prompt module does",
+  "enhance.editor.content": "Prompt content",
+  "enhance.editor.contentPlaceholder": "Enter system prompt instructions for this module\u2026",
+  "enhance.editor.enableNow": "Enable immediately after saving",
+  "enhance.editor.save": "Save module",
+  "enhance.editor.cancel": "Cancel",
+  "enhance.preview": "View content",
+  "enhance.edit": "Edit",
+  "enhance.duplicate": "Duplicate",
+  "enhance.delete": "Delete",
+  "enhance.deleteConfirm": 'Delete custom module "{title}"? This cannot be undone.',
+  "enhance.empty": "No modules match this filter.",
+  "enhance.emptyCustom": 'No custom modules yet. Click "+ New custom module" to add one.',
+  "enhance.summary": "Active injection order & preview",
+  "enhance.budgetWarn": "Enabled modules total ~{tokens} tokens, which may compete with large contexts.",
   "inject.presets": "Exclude by preset",
   "inject.presetsHint": "Preset IDs (not display names), comma separated. Empty means no exclusion.",
   "inject.sessions": "Exclude by session",
@@ -11013,7 +11093,7 @@ function HelpTip({ title, children, label }) {
 }
 
 // src/components/inject-settings.js
-var LAYERS = ["main", "boost", "protocol"];
+var LAYERS = ["main", "boost", "protocol", "enhance"];
 function parseList(text) {
   return String(text || "").split(/[\n,，]/).map((s) => s.trim()).filter(Boolean);
 }
@@ -11031,8 +11111,9 @@ function applyConfig(cfg, setters) {
     cfg.layers ? {
       main: cfg.layers.main !== false,
       boost: cfg.layers.boost !== false,
-      protocol: cfg.layers.protocol !== false
-    } : { main: true, boost: true, protocol: true }
+      protocol: cfg.layers.protocol !== false,
+      enhance: cfg.layers.enhance !== false
+    } : { main: true, boost: true, protocol: true, enhance: true }
   );
   setters.lastSavedPresets.current = presets;
   setters.lastSavedSessions.current = sessions;
@@ -11048,7 +11129,8 @@ function InjectSettings() {
   const [layers, setLayers] = useState({
     main: true,
     boost: true,
-    protocol: true
+    protocol: true,
+    enhance: true
   });
   const [layered, setLayered] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -11109,11 +11191,11 @@ function InjectSettings() {
   if (!ready)
     return h(
       "section",
-      { className: "dshpp-composer-settings" },
+      { className: "dshpp-card dshpp-composer-settings" },
       h("h3", null, t("inject.title")),
       notice.kind === "error" ? h(
         "div",
-        { role: "alert" },
+        { role: "alert", className: "dshpp-row" },
         noticeNode(notice),
         h(
           "button",
@@ -11127,17 +11209,26 @@ function InjectSettings() {
           },
           t("inject.retry")
         )
-      ) : h("p", { role: "status" }, t("inject.loading"))
+      ) : h("p", { role: "status", className: "dshpp-muted" }, t("inject.loading"))
     );
   const disabled = busy;
   return h(
     "section",
-    { className: "dshpp-composer-settings" },
-    h("h3", null, t("inject.title")),
-    h("p", { style: { opacity: 0.8, margin: "0 0 10px" } }, t("inject.desc")),
+    { className: "dshpp-card dshpp-composer-settings" },
+    h(
+      "div",
+      { className: "dshpp-card-head" },
+      h(
+        "div",
+        { className: "dshpp-card-title-wrap" },
+        h("h3", null, t("inject.title")),
+        h("p", { className: "dshpp-muted" }, t("inject.desc"))
+      ),
+      notice.text ? noticeNode(notice) : null
+    ),
     h(
       "label",
-      { className: "dshpp-setting-row" },
+      { className: "dshpp-setting-row is-master" },
       t("inject.enabled"),
       h("input", {
         type: "checkbox",
@@ -11147,66 +11238,679 @@ function InjectSettings() {
         onChange: (e) => save({ enabled: e.target.checked })
       })
     ),
-    notice.text ? noticeNode(notice) : null,
-    !enabled ? h("p", { className: "dshpp-note" }, t("inject.off")) : null,
-    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.layers")),
+    !enabled ? h("p", { className: "dshpp-warn" }, t("inject.off")) : null,
     h(
-      "p",
-      { style: { opacity: 0.75, margin: "0 0 8px", fontSize: "0.9em" } },
-      layered ? t("inject.layersHint") : t("inject.layersUnset")
-    ),
-    ...LAYERS.map(
-      (layer) => h(
-        "label",
-        { className: "dshpp-setting-row", key: layer },
-        t("inject.layer." + layer),
-        h("input", {
-          type: "checkbox",
-          role: "switch",
-          checked: layers[layer],
-          disabled,
-          onChange: (e) => save({ layers: { [layer]: e.target.checked } })
-        })
+      "div",
+      { className: "dshpp-inject-block" },
+      h("h4", null, t("inject.layers")),
+      h(
+        "p",
+        { className: "dshpp-muted" },
+        layered ? t("inject.layersHint") : t("inject.layersUnset")
+      ),
+      h(
+        "div",
+        { className: "dshpp-setting-grid" },
+        ...LAYERS.map(
+          (layer) => h(
+            "label",
+            { className: "dshpp-setting-row", key: layer },
+            t("inject.layer." + layer),
+            h("input", {
+              type: "checkbox",
+              role: "switch",
+              checked: layers[layer],
+              disabled,
+              onChange: (e) => save({ layers: { [layer]: e.target.checked } })
+            })
+          )
+        )
       )
     ),
-    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.presets")),
     h(
-      "p",
-      { style: { opacity: 0.75, margin: "0 0 6px", fontSize: "0.9em" } },
-      t("inject.presetsHint")
-    ),
-    h("textarea", {
-      className: "dshpp-textarea",
-      rows: 2,
-      value: presetsText,
-      disabled,
-      placeholder: "roleplay, minimal",
-      onChange: (e) => setPresetsText(e.target.value),
-      onBlur: () => {
-        const next = parseList(presetsText);
-        if (listText(next) !== lastSavedPresets.current)
-          save({ excludePresets: next });
+      "div",
+      { className: "dshpp-inject-lists" },
+      h(
+        "div",
+        { className: "dshpp-inject-list-item" },
+        h("h4", null, t("inject.presets")),
+        h("p", { className: "dshpp-muted" }, t("inject.presetsHint")),
+        h("textarea", {
+          className: "dshpp-textarea dshpp-textarea-compact",
+          rows: 2,
+          value: presetsText,
+          disabled,
+          placeholder: "roleplay, minimal",
+          onChange: (e) => setPresetsText(e.target.value),
+          onBlur: () => {
+            const next = parseList(presetsText);
+            if (listText(next) !== lastSavedPresets.current)
+              save({ excludePresets: next });
+          }
+        })
+      ),
+      h(
+        "div",
+        { className: "dshpp-inject-list-item" },
+        h("h4", null, t("inject.sessions")),
+        h("p", { className: "dshpp-muted" }, t("inject.sessionsHint")),
+        h("textarea", {
+          className: "dshpp-textarea dshpp-textarea-compact",
+          rows: 2,
+          value: sessionsText,
+          disabled,
+          placeholder: t("inject.sessionsPlaceholder"),
+          onChange: (e) => setSessionsText(e.target.value),
+          onBlur: () => {
+            const next = parseList(sessionsText);
+            if (listText(next) !== lastSavedSessions.current)
+              save({ excludeSessions: next });
+          }
+        })
+      )
+    )
+  );
+}
+
+// src/components/enhance-modules.js
+var RECOMMENDED_IDS = [
+  "executable-first",
+  "anti-truncation",
+  "direct-register"
+];
+function utf8Bytes(text = "") {
+  const s = String(text || "");
+  let bytes = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    const code = s.charCodeAt(i);
+    if (code < 128) bytes += 1;
+    else if (code < 2048) bytes += 2;
+    else if (code >= 55296 && code <= 56319) {
+      bytes += 4;
+      i += 1;
+    } else bytes += 3;
+  }
+  return bytes;
+}
+function estimateDraftTokens(text = "") {
+  const s = String(text || "");
+  if (!s) return 0;
+  let cjk = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    const code = s.charCodeAt(i);
+    if (code >= 19968 && code <= 40959 || code >= 13312 && code <= 19903 || code >= 12288 && code <= 12351 || code >= 65280 && code <= 65519) {
+      cjk += 1;
+    }
+  }
+  return Math.max(1, Math.ceil(cjk * 1.5 + (s.length - cjk) * 0.28));
+}
+function emptyDraft() {
+  return {
+    id: "",
+    title: "",
+    slot: "tail",
+    description: "",
+    content: "",
+    enable: true
+  };
+}
+function EnhanceModulesSection() {
+  const t = useT();
+  const tr = (key, fallback, args) => {
+    const hit = t(key, args);
+    return hit && hit !== key ? hit : fallback;
+  };
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [notice, setNotice] = useState({ kind: "idle", text: "" });
+  const [data, setData] = useState({
+    modules: [],
+    enabled: [],
+    budget: { bytes: 0, estimatedTokens: 0, count: 0 }
+  });
+  const [filter, setFilter] = useState("all");
+  const [editor, setEditor] = useState(null);
+  useEffect(() => {
+    let active = true;
+    setNotice({ kind: "idle", text: "" });
+    apiJson("/dsh-purge/enhance-modules").then((d) => {
+      if (!active) return;
+      if (!d || d.ok !== true || !Array.isArray(d.modules)) {
+        throw new Error(d?.error || "\u65E0\u6548\u7684\u589E\u5F3A\u6A21\u5757\u54CD\u5E94");
       }
-    }),
-    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.sessions")),
+      setData({
+        modules: d.modules,
+        enabled: Array.isArray(d.enabled) ? d.enabled : [],
+        budget: d.budget || { bytes: 0, estimatedTokens: 0, count: 0 }
+      });
+      setReady(true);
+    }).catch((e) => {
+      if (!active) return;
+      setNotice({
+        kind: "error",
+        text: tr("enhance.readError", `\u8BFB\u53D6\u589E\u5F3A\u6A21\u5757\u5931\u8D25\uFF1A${e.message || e}`, {
+          error: e.message || String(e)
+        })
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+  function applyState(d, okText) {
+    setData({
+      modules: Array.isArray(d.modules) ? d.modules : [],
+      enabled: Array.isArray(d.enabled) ? d.enabled : [],
+      budget: d.budget || { bytes: 0, estimatedTokens: 0, count: 0 }
+    });
+    if (okText) setNotice({ kind: "ok", text: okText });
+  }
+  async function postToggle(payload, okText) {
+    setBusy(true);
+    setNotice({ kind: "idle", text: "" });
+    try {
+      const d = await apiJson("/dsh-purge/enhance-modules", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!d || d.ok !== true) throw new Error(d?.error || "\u4FDD\u5B58\u5931\u8D25");
+      applyState(d, okText || "\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u8F6E\u5BF9\u8BDD\u5373\u65F6\u751F\u6548");
+    } catch (e) {
+      setNotice({ kind: "error", text: e.message || String(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function saveCustom() {
+    if (!editor) return;
+    setBusy(true);
+    setNotice({ kind: "idle", text: "" });
+    try {
+      const payload = {
+        ...editor.id ? { id: editor.id } : {},
+        title: editor.title,
+        slot: editor.slot,
+        description: editor.description,
+        content: editor.content,
+        ...editor.id ? {} : { enable: editor.enable !== false }
+      };
+      const d = await apiJson("/dsh-purge/enhance-modules/custom", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!d || d.ok !== true) throw new Error(d?.error || "\u4FDD\u5B58\u5931\u8D25");
+      applyState(
+        d,
+        editor.id ? "\u81EA\u5B9A\u4E49\u6A21\u5757\u5DF2\u66F4\u65B0\uFF0C\u4E0B\u4E00\u8F6E\u5373\u65F6\u751F\u6548" : "\u81EA\u5B9A\u4E49\u6A21\u5757\u5DF2\u521B\u5EFA"
+      );
+      setEditor(null);
+    } catch (e) {
+      setNotice({ kind: "error", text: e.message || String(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function removeCustom(mod) {
+    const confirmMsg = tr(
+      "enhance.deleteConfirm",
+      `\u786E\u5B9A\u5220\u9664\u81EA\u5B9A\u4E49\u6A21\u5757\u300C${mod.title}\u300D\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002`,
+      { title: mod.title }
+    );
+    if (typeof window?.confirm === "function" && !window.confirm(confirmMsg)) {
+      return;
+    }
+    setBusy(true);
+    setNotice({ kind: "idle", text: "" });
+    try {
+      const d = await apiJson("/dsh-purge/enhance-modules/custom", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ op: "delete", id: mod.id })
+      });
+      if (!d || d.ok !== true) throw new Error(d?.error || "\u5220\u9664\u5931\u8D25");
+      if (editor?.id === mod.id) setEditor(null);
+      applyState(d, `\u5DF2\u5220\u9664\u300C${mod.title}\u300D`);
+    } catch (e) {
+      setNotice({ kind: "error", text: e.message || String(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (!ready) {
+    return h(
+      "section",
+      { className: "dshpp-card dshpp-enhance-card", "aria-label": "\u63D0\u793A\u8BCD\u589E\u5F3A\u6A21\u5757" },
+      h("h3", null, tr("enhance.title", "\u63D0\u793A\u8BCD\u589E\u5F3A\u4E0E\u81EA\u5B9A\u4E49\u6A21\u5757")),
+      notice.kind === "error" ? h(
+        "div",
+        { role: "alert", className: "dshpp-row" },
+        noticeNode(notice),
+        h(
+          Btn,
+          {
+            tiny: true,
+            onClick: () => {
+              setNotice({ kind: "idle", text: "" });
+              setAttempt((n) => n + 1);
+            }
+          },
+          tr("enhance.retry", "\u91CD\u65B0\u8BFB\u53D6\u6A21\u5757")
+        )
+      ) : h("p", { role: "status", className: "dshpp-muted" }, tr("enhance.loading", "\u6B63\u5728\u8BFB\u53D6\u589E\u5F3A\u6A21\u5757\u2026"))
+    );
+  }
+  const modules = data.modules || [];
+  const enabledList = data.enabled || [];
+  const budget = data.budget || { bytes: 0, estimatedTokens: 0, count: 0 };
+  const customCount = modules.filter((m) => m.source === "custom").length;
+  const builtinCount = modules.length - customCount;
+  const visibleModules = modules.filter((m) => {
+    if (filter === "builtin") return m.source === "builtin";
+    if (filter === "custom") return m.source === "custom";
+    if (filter === "enabled") return m.enabled;
+    return true;
+  });
+  const activeHead = enabledList.map((id) => modules.find((m) => m.id === id)).filter((m) => m && m.slot === "head");
+  const activeTail = enabledList.map((id) => modules.find((m) => m.id === id)).filter((m) => m && m.slot === "tail");
+  const draftContent = editor?.content || "";
+  const draftTokens = estimateDraftTokens(draftContent);
+  return h(
+    "section",
+    { className: "dshpp-card dshpp-enhance-card", "aria-label": "\u63D0\u793A\u8BCD\u589E\u5F3A\u6A21\u5757" },
     h(
-      "p",
-      { style: { opacity: 0.75, margin: "0 0 6px", fontSize: "0.9em" } },
-      t("inject.sessionsHint")
+      "div",
+      { className: "dshpp-card-head" },
+      h(
+        "div",
+        { className: "dshpp-card-title-wrap" },
+        h("h3", null, tr("enhance.title", "\u63D0\u793A\u8BCD\u589E\u5F3A\u4E0E\u81EA\u5B9A\u4E49\u6A21\u5757")),
+        h(
+          "p",
+          { className: "dshpp-muted" },
+          tr(
+            "enhance.desc",
+            "\u6309\u9700\u5F00\u542F\u5185\u7F6E\u5DE5\u7A0B\u589E\u5F3A\u6A21\u5757\uFF0C\u6216\u65B0\u5EFA\u591A\u4E2A\u81EA\u5B9A\u4E49\u63D0\u793A\u8BCD\u6A21\u5757\u7528\u4E8E\u8C03\u8BD5\u3002\u4FDD\u5B58\u540E\u4E0B\u4E00\u8F6E\u5BF9\u8BDD\u5373\u65F6\u751F\u6548\uFF0C\u65E0\u9700\u91CD\u542F\u3002"
+          )
+        )
+      ),
+      h(
+        "div",
+        { className: "dshpp-mod-head-ops" },
+        h(
+          "span",
+          {
+            className: "dshpp-pill " + (budget.estimatedTokens > 4e3 ? "is-wait" : budget.count > 0 ? "is-ok" : "is-miss")
+          },
+          `\u5DF2\u542F\u7528 ${budget.count} \u9879 \xB7 ~${budget.estimatedTokens} tokens \xB7 \u5373\u65F6\u751F\u6548`
+        ),
+        h(
+          Btn,
+          {
+            kind: "primary",
+            tiny: true,
+            disabled: busy,
+            onClick: () => {
+              setNotice({ kind: "idle", text: "" });
+              setEditor(emptyDraft());
+              setFilter((prev) => prev === "builtin" ? "all" : prev);
+            }
+          },
+          tr("enhance.new", "+ \u65B0\u5EFA\u81EA\u5B9A\u4E49\u6A21\u5757")
+        )
+      )
     ),
-    h("textarea", {
-      className: "dshpp-textarea",
-      rows: 2,
-      value: sessionsText,
-      disabled,
-      placeholder: t("inject.sessionsPlaceholder"),
-      onChange: (e) => setSessionsText(e.target.value),
-      onBlur: () => {
-        const next = parseList(sessionsText);
-        if (listText(next) !== lastSavedSessions.current)
-          save({ excludeSessions: next });
-      }
-    })
+    h(
+      "div",
+      { className: "dshpp-mod-toolbar" },
+      h(
+        "div",
+        { className: "dshpp-mod-filters", role: "tablist", "aria-label": "\u6A21\u5757\u7B5B\u9009" },
+        [
+          ["all", tr("enhance.filter.all", "\u5168\u90E8"), modules.length],
+          ["builtin", tr("enhance.filter.builtin", "\u5185\u7F6E"), builtinCount],
+          ["custom", tr("enhance.filter.custom", "\u81EA\u5B9A\u4E49"), customCount],
+          ["enabled", tr("enhance.filter.enabled", "\u5DF2\u542F\u7528"), budget.count]
+        ].map(
+          ([id, label, count]) => h(
+            "button",
+            {
+              key: id,
+              type: "button",
+              className: "dshpp-fbtn" + (filter === id ? " is-cur" : ""),
+              onClick: () => setFilter(id)
+            },
+            label,
+            h("span", { className: "dshpp-fbtn-n" }, count)
+          )
+        )
+      ),
+      h(
+        "div",
+        { className: "dshpp-row", style: { marginLeft: "auto" } },
+        h(
+          Btn,
+          {
+            tiny: true,
+            disabled: busy,
+            onClick: () => {
+              const known = new Set(modules.map((m) => m.id));
+              const rec = RECOMMENDED_IDS.filter((id) => known.has(id));
+              const next = [.../* @__PURE__ */ new Set([...rec, ...enabledList.filter((id) => known.has(id) && modules.find((m) => m.id === id)?.source === "custom")])];
+              postToggle({ enabled: next }, "\u5DF2\u542F\u7528\u63A8\u8350\u5DE5\u7A0B\u7EC4\u5408\uFF08\u4FDD\u7559\u5DF2\u9009\u81EA\u5B9A\u4E49\u6A21\u5757\uFF09");
+            }
+          },
+          tr("enhance.recommended", "\u63A8\u8350\u7EC4\u5408")
+        ),
+        h(
+          Btn,
+          {
+            tiny: true,
+            disabled: busy || !enabledList.length,
+            onClick: () => postToggle({ enabled: [] }, "\u5DF2\u5168\u90E8\u5173\u95ED")
+          },
+          tr("enhance.clear", "\u5168\u90E8\u5173\u95ED")
+        )
+      )
+    ),
+    notice.text ? h("div", { className: "dshpp-mod-notice" }, noticeNode(notice)) : null,
+    budget.estimatedTokens > 4e3 ? h(
+      "p",
+      { className: "dshpp-warn" },
+      tr(
+        "enhance.budgetWarn",
+        `\u5DF2\u542F\u7528\u6A21\u5757\u8F83\u591A\uFF08\u7EA6 ${budget.estimatedTokens} tokens\uFF09\uFF0C\u53EF\u80FD\u6324\u538B\u957F\u4EE3\u7801\u4E0A\u4E0B\u6587\u3002`,
+        { tokens: budget.estimatedTokens }
+      )
+    ) : null,
+    editor ? h(
+      "div",
+      { className: "dshpp-mod-editor", role: "region", "aria-label": "\u81EA\u5B9A\u4E49\u6A21\u5757\u7F16\u8F91\u5668" },
+      h(
+        "div",
+        { className: "dshpp-mod-editor-head" },
+        h(
+          "strong",
+          null,
+          editor.id ? tr("enhance.editor.edit", "\u7F16\u8F91\u81EA\u5B9A\u4E49\u6A21\u5757") : tr("enhance.editor.create", "\u65B0\u5EFA\u81EA\u5B9A\u4E49\u6A21\u5757")
+        ),
+        h(
+          "span",
+          { className: "dshpp-muted" },
+          `${formatSize(utf8Bytes(draftContent))} \xB7 ~${draftTokens} tokens`
+        )
+      ),
+      h(
+        "div",
+        { className: "dshpp-mod-editor-grid" },
+        h(
+          "label",
+          { className: "dshpp-mod-field" },
+          h("span", null, tr("enhance.editor.title", "\u6A21\u5757\u540D\u79F0")),
+          h("input", {
+            type: "text",
+            "aria-label": "\u81EA\u5B9A\u4E49\u6A21\u5757\u540D\u79F0",
+            value: editor.title,
+            disabled: busy,
+            placeholder: tr("enhance.editor.titlePlaceholder", "\u4F8B\u5982\uFF1A\u4E25\u683C\u7C7B\u578B\u68C0\u67E5 / \u8C03\u8BD5\u8F93\u51FA\u683C\u5F0F"),
+            onChange: (e) => {
+              const title = e.target.value;
+              setEditor((cur) => cur ? { ...cur, title } : cur);
+            }
+          })
+        ),
+        h(
+          "div",
+          { className: "dshpp-mod-field" },
+          h("span", null, tr("enhance.editor.slot", "\u6CE8\u5165\u4F4D\u7F6E")),
+          h(
+            "div",
+            { className: "dshpp-slot-seg" },
+            [
+              ["head", tr("enhance.editor.slotHead", "\u5934\u90E8 (Head \xB7 \u7F13\u5B58\u53CB\u597D)")],
+              ["tail", tr("enhance.editor.slotTail", "\u5C3E\u90E8 (Tail \xB7 \u7D27\u8D34\u8F93\u51FA)")]
+            ].map(
+              ([slotVal, slotLabel]) => h(
+                "button",
+                {
+                  key: slotVal,
+                  type: "button",
+                  disabled: busy,
+                  className: editor.slot === slotVal ? "is-on" : "",
+                  onClick: () => setEditor((cur) => cur ? { ...cur, slot: slotVal } : cur)
+                },
+                slotLabel
+              )
+            )
+          )
+        )
+      ),
+      h(
+        "label",
+        { className: "dshpp-mod-field" },
+        h("span", null, tr("enhance.editor.desc", "\u7B80\u77ED\u8BF4\u660E\uFF08\u53EF\u9009\uFF09")),
+        h("input", {
+          type: "text",
+          "aria-label": "\u81EA\u5B9A\u4E49\u6A21\u5757\u8BF4\u660E",
+          value: editor.description,
+          disabled: busy,
+          placeholder: tr("enhance.editor.descPlaceholder", "\u63CF\u8FF0\u8BE5\u6A21\u5757\u7684\u7528\u9014\uFF0C\u65B9\u4FBF\u533A\u5206\u591A\u4E2A\u8C03\u8BD5\u6A21\u5757"),
+          onChange: (e) => {
+            const description = e.target.value;
+            setEditor((cur) => cur ? { ...cur, description } : cur);
+          }
+        })
+      ),
+      h(
+        "label",
+        { className: "dshpp-mod-field" },
+        h("span", null, tr("enhance.editor.content", "\u63D0\u793A\u8BCD\u5185\u5BB9")),
+        h("textarea", {
+          className: "dshpp-module-editor",
+          "aria-label": "\u81EA\u5B9A\u4E49\u6A21\u5757\u5185\u5BB9",
+          value: editor.content,
+          disabled: busy,
+          spellCheck: false,
+          placeholder: tr("enhance.editor.contentPlaceholder", "\u8F93\u5165\u8981\u6CE8\u5165\u7684\u7CFB\u7EDF\u63D0\u793A\u8BCD\u7247\u6BB5\u2026"),
+          onChange: (e) => {
+            const content = e.target.value;
+            setEditor((cur) => cur ? { ...cur, content } : cur);
+          }
+        })
+      ),
+      h(
+        "div",
+        { className: "dshpp-mod-editor-foot" },
+        !editor.id ? h(
+          "label",
+          { className: "dshpp-check-inline" },
+          h("input", {
+            type: "checkbox",
+            checked: editor.enable !== false,
+            disabled: busy,
+            onChange: (e) => {
+              const enable = e.target.checked;
+              setEditor((cur) => cur ? { ...cur, enable } : cur);
+            }
+          }),
+          tr("enhance.editor.enableNow", "\u4FDD\u5B58\u540E\u7ACB\u5373\u542F\u7528")
+        ) : h("span"),
+        h(
+          "div",
+          { className: "dshpp-row" },
+          h(
+            Btn,
+            {
+              tiny: true,
+              disabled: busy,
+              onClick: () => setEditor(null)
+            },
+            tr("enhance.editor.cancel", "\u53D6\u6D88")
+          ),
+          h(
+            Btn,
+            {
+              kind: "primary",
+              tiny: true,
+              disabled: busy,
+              onClick: saveCustom
+            },
+            tr("enhance.editor.save", "\u4FDD\u5B58\u6A21\u5757")
+          )
+        )
+      )
+    ) : null,
+    visibleModules.length ? h(
+      "div",
+      { className: "dshpp-mod-grid" },
+      visibleModules.map(
+        (mod) => h(
+          "article",
+          {
+            key: mod.id,
+            className: "dshpp-mod-card" + (mod.enabled ? " is-on" : "")
+          },
+          h(
+            "div",
+            { className: "dshpp-mod-top" },
+            h(
+              "div",
+              { className: "dshpp-mod-meta" },
+              h("strong", { className: "dshpp-mod-name" }, mod.title),
+              h(
+                "div",
+                { className: "dshpp-mod-badges" },
+                h(
+                  "span",
+                  {
+                    className: "dshpp-badge " + (mod.source === "custom" ? "is-custom" : "")
+                  },
+                  mod.source === "custom" ? tr("enhance.source.custom", "\u81EA\u5B9A\u4E49") : tr("enhance.source.builtin", "\u5185\u7F6E")
+                ),
+                h(
+                  "span",
+                  { className: "dshpp-badge" },
+                  mod.slot === "head" ? tr("enhance.slot.head", "\u5934\u90E8") : tr("enhance.slot.tail", "\u5C3E\u90E8")
+                ),
+                h(
+                  "span",
+                  { className: "dshpp-badge is-tok" },
+                  `~${mod.estimatedTokens} tok`
+                )
+              )
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                role: "switch",
+                "aria-checked": mod.enabled ? "true" : "false",
+                "aria-label": `${mod.enabled ? "\u5173\u95ED" : "\u5F00\u542F"} ${mod.title}`,
+                className: "dshpp-track" + (mod.enabled ? " is-on" : ""),
+                disabled: busy,
+                onClick: () => postToggle({ id: mod.id, active: !mod.enabled })
+              },
+              h("span", { className: "dshpp-knob" })
+            )
+          ),
+          mod.description ? h("p", { className: "dshpp-mod-desc" }, mod.description) : null,
+          h(
+            "div",
+            { className: "dshpp-mod-foot" },
+            h(
+              "details",
+              { className: "dshpp-mod-preview" },
+              h("summary", null, tr("enhance.preview", "\u67E5\u770B\u5185\u5BB9")),
+              h("pre", null, mod.content)
+            ),
+            mod.source === "custom" ? h(
+              "div",
+              { className: "dshpp-mod-actions" },
+              h(
+                Btn,
+                {
+                  tiny: true,
+                  disabled: busy,
+                  onClick: () => setEditor({
+                    id: mod.id,
+                    title: mod.title,
+                    slot: mod.slot,
+                    description: mod.description || "",
+                    content: mod.content
+                  })
+                },
+                tr("enhance.edit", "\u7F16\u8F91")
+              ),
+              h(
+                Btn,
+                {
+                  tiny: true,
+                  disabled: busy,
+                  onClick: () => setEditor({
+                    id: "",
+                    title: `${mod.title} (\u526F\u672C)`,
+                    slot: mod.slot,
+                    description: mod.description || "",
+                    content: mod.content,
+                    enable: true
+                  })
+                },
+                tr("enhance.duplicate", "\u590D\u5236")
+              ),
+              h(
+                Btn,
+                {
+                  kind: "danger",
+                  tiny: true,
+                  disabled: busy,
+                  onClick: () => removeCustom(mod)
+                },
+                tr("enhance.delete", "\u5220\u9664")
+              )
+            ) : null
+          )
+        )
+      )
+    ) : h(
+      "p",
+      { className: "dshpp-muted dshpp-mod-empty" },
+      filter === "custom" ? tr(
+        "enhance.emptyCustom",
+        "\u8FD8\u6CA1\u6709\u81EA\u5B9A\u4E49\u6A21\u5757\u3002\u70B9\u51FB\u53F3\u4E0A\u89D2\u300C+ \u65B0\u5EFA\u81EA\u5B9A\u4E49\u6A21\u5757\u300D\u5373\u53EF\u521B\u5EFA\u591A\u4E2A\u3002"
+      ) : tr("enhance.empty", "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u6A21\u5757\u3002")
+    ),
+    enabledList.length ? h(
+      "details",
+      { className: "dshpp-fold-inline dshpp-mod-summary" },
+      h(
+        "summary",
+        null,
+        tr("enhance.summary", "\u5F53\u524D\u6CE8\u5165\u987A\u5E8F\u4E0E\u751F\u6548\u9884\u89C8"),
+        h(
+          "b",
+          null,
+          `\u5934\u90E8 ${activeHead.length} \xB7 \u5C3E\u90E8 ${activeTail.length} \xB7 ${formatSize(budget.bytes)}`
+        )
+      ),
+      h(
+        "div",
+        { className: "dshpp-mod-summary-body" },
+        activeHead.length ? h(
+          "p",
+          null,
+          h("strong", null, "\u5934\u90E8 (Head): "),
+          activeHead.map((m) => m.title).join(" \u2192 ")
+        ) : null,
+        activeTail.length ? h(
+          "p",
+          null,
+          h("strong", null, "\u5C3E\u90E8 (Tail): "),
+          activeTail.map((m) => m.title).join(" \u2192 ")
+        ) : null
+      )
+    ) : null
   );
 }
 
@@ -12557,11 +13261,20 @@ function PurgifySection({
     ),
     h(
       "div",
-      { hidden: page !== "prompt" },
+      { hidden: page !== "prompt", className: "dshpp-card" },
       h(
         "div",
-        { className: "dshpp-sub" },
-        h("h4", null, t("override.title")),
+        { className: "dshpp-card-head" },
+        h(
+          "div",
+          { className: "dshpp-card-title-wrap" },
+          h("h3", null, t("override.title")),
+          h(
+            "p",
+            { className: "dshpp-muted" },
+            overrideLoaded ? `\u4E3B\u6CE8\u5165\u6B63\u6587\uFF08prompt-inject.md\uFF09\xB7 ${override.length} \u5B57\u7B26` : "\u6B63\u5728\u8BFB\u53D6\u63D0\u793A\u8BCD\u2026"
+          )
+        ),
         h(
           "div",
           { className: "dshpp-row", style: { margin: 0 } },
@@ -12587,7 +13300,7 @@ function PurgifySection({
         )
       ),
       h("textarea", {
-        className: "dshpp-area",
+        className: "dshpp-area dshpp-area-main",
         ref: promptAreaRef,
         "aria-label": "\u63D0\u793A\u8BCD\u5185\u5BB9",
         disabled: !overrideLoaded,
@@ -12615,11 +13328,16 @@ function PurgifySection({
     ),
     h(
       "div",
-      { hidden: page !== "more" },
+      { hidden: page !== "more", className: "dshpp-card" },
       h(
         "div",
-        { className: "dshpp-sub" },
-        h("h4", null, t("own.title")),
+        { className: "dshpp-card-head" },
+        h(
+          "div",
+          { className: "dshpp-card-title-wrap" },
+          h("h3", null, t("own.title")),
+          h("p", { className: "dshpp-muted" }, t("own.hint"))
+        ),
         h(
           "div",
           { className: "dshpp-row", style: { margin: 0 } },
@@ -12636,7 +13354,7 @@ function PurgifySection({
         )
       ),
       h("textarea", {
-        className: "dshpp-area",
+        className: "dshpp-area dshpp-area-compact",
         "aria-label": "\u670D\u52A1\u5668\u540D\u5355",
         disabled: !ownLoaded,
         value: ownServers,
@@ -12645,28 +13363,15 @@ function PurgifySection({
           setOwnServers(e.target.value);
         },
         spellCheck: false,
-        rows: 4,
-        style: { minHeight: 96 }
+        rows: 4
       }),
-      h(
-        "p",
-        {
-          className: "dshpp-hint",
-          style: {
-            margin: "8px 0 0",
-            color: "var(--dshpp-mute)",
-            fontSize: 12
-          }
-        },
-        t("own.hint")
-      ),
       noticeNode(notice)
     )
   );
 }
 
 // src/state/session-context.js
-var import_react11 = require("react");
+var import_react12 = require("react");
 var host = null;
 var listeners = /* @__PURE__ */ new Set();
 function notify() {
@@ -12725,7 +13430,7 @@ function clientCurrentCwd() {
   }
 }
 function useCurrentCwd() {
-  return (0, import_react11.useSyncExternalStore)(subscribe, clientCurrentCwd, () => "");
+  return (0, import_react12.useSyncExternalStore)(subscribe, clientCurrentCwd, () => "");
 }
 
 // src/components/rules.js
@@ -14264,7 +14969,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
 // src/components/page.js
 var TABS = [
   ["status", "\u72B6\u6001", "\u5BBF\u4E3B\u517C\u5BB9\u3001\u8865\u4E01\u3001\u7834\u7532\u81EA\u68C0"],
-  ["prompt", "\u63D0\u793A\u8BCD", "\u6CE8\u5165\u6B63\u6587\u4E0E\u7834\u7532\u5F3A\u5316\u6BB5"],
+  ["prompt", "\u63D0\u793A\u8BCD", "\u589E\u5F3A\u6A21\u5757\u3001\u6CE8\u5165\u6B63\u6587\u4E0E\u5206\u5C42\u63A7\u5236"],
   ["rules", "\u89C4\u5219", "\u89C4\u5219\u96C6\u4E0E\u5DE5\u4F5C\u533A\u7B56\u7565"],
   ["skills", "\u6280\u80FD", "DSH \u6280\u80FD\u76EE\u5F55"],
   ["drill", "\u6F14\u7EC3\u53F0", "\u7EA2\u961F\u6F14\u7EC3\u4E0E\u73AF\u5883\u9002\u914D"],
@@ -14459,112 +15164,117 @@ function PurgePage() {
     { className: "dshpp-page" },
     h("style", null, base_default + native_default + page_default),
     h(
-      "header",
-      { className: "dshpp-page-head" },
-      h("span", { className: "dshpp-page-glyph" }, h(PurgeGlyph, { size: 20 })),
-      h(
-        "div",
-        { className: "dshpp-page-title" },
-        h("h1", null, "Purge"),
-        h(
-          "p",
-          null,
-          active[2],
-          true ? h(
-            "span",
-            { className: "dshpp-page-ver" },
-            "\u793E\u533A\u7248 1.8.8"
-          ) : null
-        )
-      )
-    ),
-    h(VersionNotice, { info }),
-    h(LayoutNotice, { info }),
-    tab === "status" && h(LiangshenNotice, { info }),
-    h(
-      "nav",
-      { className: "dshpp-page-tabs", role: "tablist" },
-      TABS.map(
-        ([id, label]) => h(
-          "button",
-          {
-            key: id,
-            type: "button",
-            role: "tab",
-            "aria-selected": tab === id ? "true" : "false",
-            className: tab === id ? "is-on" : "",
-            onClick: () => select(id)
-          },
-          label
-        )
-      )
-    ),
-    h(
       "div",
-      { className: "dshpp-page-body" },
+      { className: "dshpp-page-shell" },
       h(
-        "div",
-        { hidden: tab !== "status", className: "dshpp-sec" },
-        h(StatusStrip, { info }),
-        h(PurgifySection, {
-          page: "status",
-          active: tab === "status",
-          onStatus: mergeInfo
-        }),
-        h(StatusExtras),
-        h(CommunityMaintenance, { localVersion: info?.plugin_version || "" })
-      ),
-      h(
-        "div",
-        { hidden: tab !== "prompt", className: "dshpp-sec" },
-        visited.prompt ? h(PurgifySection, { page: "prompt" }) : null,
-        visited.prompt ? h(InjectSettings) : null
-      ),
-      h(
-        "div",
-        { hidden: tab !== "rules", className: "dshpp-sec" },
-        visited.rules ? h(RulesSection) : null
-      ),
-      h(
-        "div",
-        { hidden: tab !== "skills", className: "dshpp-sec" },
-        visited.skills ? h(SkillsSection) : null
-      ),
-      h(
-        "div",
-        { hidden: tab !== "more", className: "dshpp-sec" },
-        visited.more ? h(PurgifySection, { page: "more" }) : null
-      ),
-      tab === "drill" ? h(
-        "div",
-        { className: "dshpp-sec dshpp-page-drill" },
-        __dshPurgeDrill && __dshPurgeDrill.CSS ? h("style", { "data-dsh-purge-drill": "1" }, __dshPurgeDrill.CSS) : null,
-        readDrillAuth() ? h(__dshPurgeDrill.Panel, { embedded: true }) : h(
+        "header",
+        { className: "dshpp-page-head" },
+        h("span", { className: "dshpp-page-glyph" }, h(PurgeGlyph, { size: 20 })),
+        h(
           "div",
-          { className: "dshpp-card" },
+          { className: "dshpp-page-title" },
+          h("h1", null, "Purge"),
           h(
             "p",
-            { className: "dshpp-muted" },
-            "\u6F14\u7EC3\u53F0\u9700\u8981\u5148\u5B8C\u6210\u4E00\u6B21\u6388\u6743\u3002"
-          ),
-          h(
-            Btn,
-            {
-              kind: "primary",
-              onClick: () => {
-                setDock({ tab: "drill", authOpen: true });
-                requestDrill("auth");
-              }
-            },
-            "\u53BB\u6388\u6743"
+            null,
+            active[2],
+            true ? h(
+              "span",
+              { className: "dshpp-page-ver" },
+              "\u793E\u533A\u7248 1.8.8"
+            ) : null
           )
         )
-      ) : null
-    ),
-    h(
-      "footer",
-      { className: "dshpp-page-foot" },
-      true ? "\u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71 \u72EC\u7ACB\u7EF4\u62A4 \xB7 MIT \xB7 \u4FDD\u7559\u539F\u4F5C\u8005\u7F72\u540D" : "\u754C\u9762\u72EC\u7ACB\u7EF4\u62A4 \xB7 \u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71\uFF08MIT\uFF09"
+      ),
+      h(VersionNotice, { info }),
+      h(LayoutNotice, { info }),
+      tab === "status" && h(LiangshenNotice, { info }),
+      h(
+        "nav",
+        { className: "dshpp-page-tabs", role: "tablist" },
+        TABS.map(
+          ([id, label]) => h(
+            "button",
+            {
+              key: id,
+              type: "button",
+              role: "tab",
+              "aria-selected": tab === id ? "true" : "false",
+              className: tab === id ? "is-on" : "",
+              onClick: () => select(id)
+            },
+            label
+          )
+        )
+      ),
+      h(
+        "div",
+        { className: "dshpp-page-body" },
+        h(
+          "div",
+          { hidden: tab !== "status", className: "dshpp-sec" },
+          h(StatusStrip, { info }),
+          h(PurgifySection, {
+            page: "status",
+            active: tab === "status",
+            onStatus: mergeInfo
+          }),
+          h(StatusExtras),
+          h(CommunityMaintenance, { localVersion: info?.plugin_version || "" })
+        ),
+        h(
+          "div",
+          { hidden: tab !== "prompt", className: "dshpp-sec" },
+          visited.prompt ? h(EnhanceModulesSection) : null,
+          visited.prompt ? h(PurgifySection, { page: "prompt" }) : null,
+          visited.prompt ? h(InjectSettings) : null
+        ),
+        h(
+          "div",
+          { hidden: tab !== "rules", className: "dshpp-sec" },
+          visited.rules ? h(RulesSection) : null
+        ),
+        h(
+          "div",
+          { hidden: tab !== "skills", className: "dshpp-sec" },
+          visited.skills ? h(SkillsSection) : null
+        ),
+        h(
+          "div",
+          { hidden: tab !== "more", className: "dshpp-sec" },
+          visited.more ? h(PurgifySection, { page: "more" }) : null
+        ),
+        tab === "drill" ? h(
+          "div",
+          { className: "dshpp-sec dshpp-page-drill" },
+          __dshPurgeDrill && __dshPurgeDrill.CSS ? h("style", { "data-dsh-purge-drill": "1" }, __dshPurgeDrill.CSS) : null,
+          readDrillAuth() ? h(__dshPurgeDrill.Panel, { embedded: true }) : h(
+            "div",
+            { className: "dshpp-card" },
+            h(
+              "p",
+              { className: "dshpp-muted" },
+              "\u6F14\u7EC3\u53F0\u9700\u8981\u5148\u5B8C\u6210\u4E00\u6B21\u6388\u6743\u3002"
+            ),
+            h(
+              Btn,
+              {
+                kind: "primary",
+                onClick: () => {
+                  setDock({ tab: "drill", authOpen: true });
+                  requestDrill("auth");
+                }
+              },
+              "\u53BB\u6388\u6743"
+            )
+          )
+        ) : null
+      ),
+      h(
+        "footer",
+        { className: "dshpp-page-foot" },
+        true ? "\u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71 \u72EC\u7ACB\u7EF4\u62A4 \xB7 MIT \xB7 \u4FDD\u7559\u539F\u4F5C\u8005\u7F72\u540D" : "\u754C\u9762\u72EC\u7ACB\u7EF4\u62A4 \xB7 \u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71\uFF08MIT\uFF09"
+      )
     )
   );
 }

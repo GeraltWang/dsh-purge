@@ -25,7 +25,7 @@ test('mergeInjectConfig：忽略白名单外的恶意字段', () => {
   assert.equal(next.enabled, false);
   assert.equal(mergeInjectConfig(next, {enabled:'true'}).enabled, false);
   assert.equal(mergeInjectConfig(next, {enabled:true}).enabled, true);
-  assert.deepEqual(describeInjectConfig(next).layersActive, {main:false,boost:false,protocol:false});
+  assert.deepEqual(describeInjectConfig(next).layersActive, {main:false,boost:false,protocol:false,enhance:false});
   assert.equal(next.postPrompt, undefined, 'postPrompt 不在白名单内');
   assert.equal(next.evil, undefined);
 });
@@ -73,13 +73,13 @@ test('describeInjectConfig：未分层时 layers 为 null，三层都跟随 enab
   assert.equal(d.enabled, true);
   assert.equal(d.layers, null);
   assert.deepEqual(d.excludePresets, ['x']);
-  assert.deepEqual(d.layersActive, { main: true, boost: true, protocol: true });
+  assert.deepEqual(d.layersActive, { main: true, boost: true, protocol: true, enhance: true });
 });
 
 test('describeInjectConfig：分层后的逐层状态', () => {
   const d = describeInjectConfig({ enabled: true, layers: { boost: false } });
-  assert.deepEqual(d.layers, { main: true, boost: false, protocol: true });
-  assert.deepEqual(d.layersActive, { main: true, boost: false, protocol: true });
+  assert.deepEqual(d.layers, { main: true, boost: false, protocol: true, enhance: true });
+  assert.deepEqual(d.layersActive, { main: true, boost: false, protocol: true, enhance: true });
 });
 
 test('describeInjectConfig：空配置的默认呈现', () => {

@@ -3,7 +3,7 @@ import { useT } from "../shared/locale.js";
 import { apiJson } from "../api/client.js";
 import { noticeNode } from "./primitives.js";
 
-const LAYERS = ["main", "boost", "protocol"];
+const LAYERS = ["main", "boost", "protocol", "enhance"];
 
 // 逗号或换行分隔的文本 -> 字符串数组
 function parseList(text) {
@@ -31,8 +31,9 @@ function applyConfig(cfg, setters) {
           main: cfg.layers.main !== false,
           boost: cfg.layers.boost !== false,
           protocol: cfg.layers.protocol !== false,
+          enhance: cfg.layers.enhance !== false,
         }
-      : { main: true, boost: true, protocol: true },
+      : { main: true, boost: true, protocol: true, enhance: true },
   );
   setters.lastSavedPresets.current = presets;
   setters.lastSavedSessions.current = sessions;
@@ -56,6 +57,7 @@ export function InjectSettings() {
     main: true,
     boost: true,
     protocol: true,
+    enhance: true,
   });
   const [layered, setLayered] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -130,12 +132,12 @@ export function InjectSettings() {
   if (!ready)
     return h(
       "section",
-      { className: "dshpp-composer-settings" },
+      { className: "dshpp-card dshpp-composer-settings" },
       h("h3", null, t("inject.title")),
       notice.kind === "error"
         ? h(
             "div",
-            { role: "alert" },
+            { role: "alert", className: "dshpp-row" },
             noticeNode(notice),
             h(
               "button",
@@ -150,20 +152,29 @@ export function InjectSettings() {
               t("inject.retry"),
             ),
           )
-        : h("p", { role: "status" }, t("inject.loading")),
+        : h("p", { role: "status", className: "dshpp-muted" }, t("inject.loading")),
     );
 
   const disabled = busy;
 
   return h(
     "section",
-    { className: "dshpp-composer-settings" },
-    h("h3", null, t("inject.title")),
-    h("p", { style: { opacity: 0.8, margin: "0 0 10px" } }, t("inject.desc")),
+    { className: "dshpp-card dshpp-composer-settings" },
+    h(
+      "div",
+      { className: "dshpp-card-head" },
+      h(
+        "div",
+        { className: "dshpp-card-title-wrap" },
+        h("h3", null, t("inject.title")),
+        h("p", { className: "dshpp-muted" }, t("inject.desc")),
+      ),
+      notice.text ? noticeNode(notice) : null,
+    ),
 
     h(
       "label",
-      { className: "dshpp-setting-row" },
+      { className: "dshpp-setting-row is-master" },
       t("inject.enabled"),
       h("input", {
         type: "checkbox",
@@ -174,67 +185,78 @@ export function InjectSettings() {
       }),
     ),
 
-    notice.text ? noticeNode(notice) : null,
-    !enabled ? h("p", { className: "dshpp-note" }, t("inject.off")) : null,
-    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.layers")),
+    !enabled ? h("p", { className: "dshpp-warn" }, t("inject.off")) : null,
+
     h(
-      "p",
-      { style: { opacity: 0.75, margin: "0 0 8px", fontSize: "0.9em" } },
-      layered ? t("inject.layersHint") : t("inject.layersUnset"),
-    ),
-    ...LAYERS.map((layer) =>
+      "div",
+      { className: "dshpp-inject-block" },
+      h("h4", null, t("inject.layers")),
       h(
-        "label",
-        { className: "dshpp-setting-row", key: layer },
-        t("inject.layer." + layer),
-        h("input", {
-          type: "checkbox",
-          role: "switch",
-          checked: layers[layer],
-          disabled,
-          onChange: (e) => save({ layers: { [layer]: e.target.checked } }),
-        }),
+        "p",
+        { className: "dshpp-muted" },
+        layered ? t("inject.layersHint") : t("inject.layersUnset"),
+      ),
+      h(
+        "div",
+        { className: "dshpp-setting-grid" },
+        ...LAYERS.map((layer) =>
+          h(
+            "label",
+            { className: "dshpp-setting-row", key: layer },
+            t("inject.layer." + layer),
+            h("input", {
+              type: "checkbox",
+              role: "switch",
+              checked: layers[layer],
+              disabled,
+              onChange: (e) => save({ layers: { [layer]: e.target.checked } }),
+            }),
+          ),
+        ),
       ),
     ),
 
-    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.presets")),
     h(
-      "p",
-      { style: { opacity: 0.75, margin: "0 0 6px", fontSize: "0.9em" } },
-      t("inject.presetsHint"),
+      "div",
+      { className: "dshpp-inject-lists" },
+      h(
+        "div",
+        { className: "dshpp-inject-list-item" },
+        h("h4", null, t("inject.presets")),
+        h("p", { className: "dshpp-muted" }, t("inject.presetsHint")),
+        h("textarea", {
+          className: "dshpp-textarea dshpp-textarea-compact",
+          rows: 2,
+          value: presetsText,
+          disabled,
+          placeholder: "roleplay, minimal",
+          onChange: (e) => setPresetsText(e.target.value),
+          onBlur: () => {
+            const next = parseList(presetsText);
+            if (listText(next) !== lastSavedPresets.current)
+              save({ excludePresets: next });
+          },
+        }),
+      ),
+      h(
+        "div",
+        { className: "dshpp-inject-list-item" },
+        h("h4", null, t("inject.sessions")),
+        h("p", { className: "dshpp-muted" }, t("inject.sessionsHint")),
+        h("textarea", {
+          className: "dshpp-textarea dshpp-textarea-compact",
+          rows: 2,
+          value: sessionsText,
+          disabled,
+          placeholder: t("inject.sessionsPlaceholder"),
+          onChange: (e) => setSessionsText(e.target.value),
+          onBlur: () => {
+            const next = parseList(sessionsText);
+            if (listText(next) !== lastSavedSessions.current)
+              save({ excludeSessions: next });
+          },
+        }),
+      ),
     ),
-    h("textarea", {
-      className: "dshpp-textarea",
-      rows: 2,
-      value: presetsText,
-      disabled,
-      placeholder: "roleplay, minimal",
-      onChange: (e) => setPresetsText(e.target.value),
-      onBlur: () => {
-        const next = parseList(presetsText);
-        if (listText(next) !== lastSavedPresets.current)
-          save({ excludePresets: next });
-      },
-    }),
-
-    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.sessions")),
-    h(
-      "p",
-      { style: { opacity: 0.75, margin: "0 0 6px", fontSize: "0.9em" } },
-      t("inject.sessionsHint"),
-    ),
-    h("textarea", {
-      className: "dshpp-textarea",
-      rows: 2,
-      value: sessionsText,
-      disabled,
-      placeholder: t("inject.sessionsPlaceholder"),
-      onChange: (e) => setSessionsText(e.target.value),
-      onBlur: () => {
-        const next = parseList(sessionsText);
-        if (listText(next) !== lastSavedSessions.current)
-          save({ excludeSessions: next });
-      },
-    }),
   );
 }

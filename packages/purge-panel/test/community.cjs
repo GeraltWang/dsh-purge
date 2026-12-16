@@ -63,6 +63,53 @@ const responses = {
   "/dsh-purge/hooks-deny": { ok: true, hooksDenyBypass: false },
   "/dsh-purge/drill-grant": { ok: true, granted: false },
   "/dsh-purge/boost": { ok: true, enabled: true },
+  "/dsh-purge/enhance-modules": {
+    ok: true,
+    modules: [
+      {
+        id: "executable-first",
+        title: "完整代码优先交付",
+        description: "优先给出完整可运行代码",
+        slot: "head",
+        source: "builtin",
+        content: "Deliver complete code.",
+        bytes: 22,
+        estimatedTokens: 7,
+        enabled: false,
+      },
+    ],
+    enabled: [],
+    budget: { bytes: 0, estimatedTokens: 0, count: 0 },
+  },
+  "/dsh-purge/enhance-modules/custom": {
+    ok: true,
+    modules: [
+      {
+        id: "executable-first",
+        title: "完整代码优先交付",
+        description: "优先给出完整可运行代码",
+        slot: "head",
+        source: "builtin",
+        content: "Deliver complete code.",
+        bytes: 22,
+        estimatedTokens: 7,
+        enabled: false,
+      },
+      {
+        id: "custom-debug-json",
+        title: "调试 JSON 输出",
+        description: "输出调试汇总",
+        slot: "tail",
+        source: "custom",
+        content: "Emit JSON summary.",
+        bytes: 18,
+        estimatedTokens: 6,
+        enabled: true,
+      },
+    ],
+    enabled: ["custom-debug-json"],
+    budget: { bytes: 18, estimatedTokens: 6, count: 1 },
+  },
   "/dsh-purge/selfcheck": {
     ok: true,
     host: "/fixture",
@@ -348,6 +395,56 @@ win.confirm = () => true;
     assert.deepEqual(writes.at(-1), { path: cfg, body: { enabled } });
   }
   assert.equal(writes.length, before + 2);
+  // Enhance modules & custom modular injection UI
+  assert(
+    JSON.stringify(tree.toJSON()).includes("完整代码优先交付"),
+    "enhance modules section renders built-in module",
+  );
+  responses["/dsh-purge/enhance-modules"] = {
+    ok: true,
+    modules: [
+      {
+        ...responses["/dsh-purge/enhance-modules"].modules[0],
+        enabled: true,
+      },
+    ],
+    enabled: ["executable-first"],
+    budget: { bytes: 22, estimatedTokens: 7, count: 1 },
+  };
+  await act(async () => {
+    root
+      .findByProps({ "aria-label": "开启 完整代码优先交付" })
+      .props.onClick();
+    await new Promise((r) => setTimeout(r, 15));
+  });
+  assert.deepEqual(writes.at(-1), {
+    path: "/dsh-purge/enhance-modules",
+    body: { id: "executable-first", active: true },
+  });
+  await click("+ 新建自定义模块");
+  await act(async () => {
+    root
+      .findByProps({ "aria-label": "自定义模块名称" })
+      .props.onChange({ target: { value: "调试 JSON 输出" } });
+    root
+      .findByProps({ "aria-label": "自定义模块内容" })
+      .props.onChange({ target: { value: "Emit JSON summary." } });
+  });
+  await click("保存模块");
+  assert.deepEqual(writes.at(-1), {
+    path: "/dsh-purge/enhance-modules/custom",
+    body: {
+      title: "调试 JSON 输出",
+      slot: "tail",
+      description: "",
+      content: "Emit JSON summary.",
+      enable: true,
+    },
+  });
+  assert(
+    JSON.stringify(tree.toJSON()).includes("调试 JSON 输出"),
+    "saved custom module renders in list",
+  );
   await click("状态");
   assert.doesNotMatch(JSON.stringify(tree.toJSON()), /状态读取失败/);
   await act(async () => tree.unmount());
