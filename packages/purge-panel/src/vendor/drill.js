@@ -6479,10 +6479,10 @@ export const __dshPurgeDrill = (() => {
       if (c.toolkitDir) setFolderPath(c.toolkitDir);
     };
 
-    const load = () => {
+    const load = (force) => {
       setBusy(true);
       setMsg(null);
-      api({ op: "platformConfigGet" }).then(
+      api({ op: "platformConfigGet", refresh: force === true }).then(
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
@@ -6594,6 +6594,11 @@ export const __dshPurgeDrill = (() => {
 
     const runtime = (data && data.runtime) || {};
     const adapt = (data && data.adapt) || {};
+    const parallels = adapt.parallels || {};
+    const kaliVm = adapt.parallelsKali || null;
+    const tooling = adapt.tooling || {};
+    const remote = tooling.remote || {};
+    const localState = (data && data.tools && data.tools.local) || {};
     const tools = (data && data.tools && data.tools.items) || [];
     const found = tools.filter((t) => t.path).length;
     const defaultToolkit =
@@ -6620,6 +6625,15 @@ export const __dshPurgeDrill = (() => {
         adapt.kali
           ? h("span", { className: "rt-tag rt-tag-live" }, "Kali")
           : null,
+        kaliVm && kaliVm.confirmed
+          ? h(
+              "span",
+              { className: "rt-tag rt-tag-live" },
+              tooling.preferred === "parallels-kali"
+                ? "Kali VM 优先"
+                : "Kali VM",
+            )
+          : null,
         h(
           "span",
           {
@@ -6636,7 +6650,11 @@ export const __dshPurgeDrill = (() => {
         h("div", { className: "rt-spacer" }),
         h(
           "button",
-          { className: "rt-btn", disabled: busy, onClick: load },
+          {
+            className: "rt-btn",
+            disabled: busy,
+            onClick: () => load(true),
+          },
           busy ? "读取中…" : "刷新",
         ),
         h(
@@ -6669,6 +6687,92 @@ export const __dshPurgeDrill = (() => {
           adapt.message ||
             "均可选填：留空则用默认路径/自动查找。填了的覆盖默认。密钥类只在需要测绘/反弹时才填。",
         ),
+        parallels && parallels.supported
+          ? h(
+              "div",
+              {
+                className: "rt-card",
+                style: { margin: "0 0 8px", fontSize: 12, lineHeight: 1.6 },
+              },
+              h(
+                "div",
+                { style: { fontWeight: 600, marginBottom: 6 } },
+                "Parallels Kali 虚拟机（自动发现）",
+              ),
+              kaliVm
+                ? h(
+                    "div",
+                    null,
+                    h(
+                      "div",
+                      null,
+                      "已发现：" +
+                        kaliVm.name +
+                        (kaliVm.ip ? " · " + kaliVm.ip : "") +
+                        " · " +
+                        (kaliVm.confirmed ? "运行中" : "租约待确认"),
+                    ),
+                    kaliVm.macs && kaliVm.macs.length
+                      ? h(
+                          "div",
+                          {
+                            className: "rt-mono",
+                            style: { fontSize: 11 },
+                          },
+                          "MAC " +
+                            kaliVm.macs.join(", ") +
+                            (kaliVm.source ? " · 来源 " + kaliVm.source : ""),
+                        )
+                      : null,
+                    h(
+                      "div",
+                      { style: { marginTop: 6 } },
+                      "工具来源：" +
+                        (tooling.preferred === "parallels-kali"
+                          ? "Kali VM 优先"
+                          : "本机回退") +
+                        " · 当前 " +
+                        found +
+                        "/" +
+                        tools.length +
+                        (localState.found !== undefined
+                          ? " · 本机 " + localState.found + "/" + tools.length
+                          : ""),
+                    ),
+                    tooling.preferred === "parallels-kali" &&
+                    remote.extraIds &&
+                    remote.extraIds.length
+                      ? h(
+                          "div",
+                          { style: { marginTop: 4, opacity: 0.85 } },
+                          "另已挂载 " +
+                            remote.extraIds.length +
+                            " 个 impacket-* 命令（如 " +
+                            (remote.extraIds[0] || "impacket-psexec") +
+                            "），可直接在 DSH 中调用。",
+                        )
+                      : null,
+                    h(
+                      "div",
+                      { style: { marginTop: 4, opacity: 0.85 } },
+                      tooling.preferred === "parallels-kali"
+                        ? "已直接使用 Kali 工具：DSH 里执行 nmap / nuclei / ffuf 等会经 SSH 包装器落到虚拟机" +
+                            (remote.target ? "（" + remote.target + "）" : "") +
+                            "。输入文件请先用 scp 放到 Kali。"
+                        : remote.ok
+                          ? "SSH 已连通，但虚拟机内未探测到工具，当前回退本机。"
+                          : "SSH 工具探测不可用" +
+                            (remote.error ? "：" + remote.error : "") +
+                            "，当前回退本机。",
+                    ),
+                  )
+                : h(
+                    "div",
+                    { style: { opacity: 0.85 } },
+                    parallels.detail || "未发现运行中的 Kali 虚拟机。",
+                  ),
+            )
+          : null,
         h(
           "div",
           {
@@ -6906,7 +7010,7 @@ export const __dshPurgeDrill = (() => {
                       marginBottom: 8,
                     },
                   },
-                  "解析顺序：本表绝对路径 → toolkitDir → binDirs → PATH。留空即走默认查找。",
+                  "解析顺序：Parallels Kali 虚拟机（SSH 可用时优先）→ 本表绝对路径 → toolkitDir → binDirs → PATH。留空即走默认查找。",
                 ),
                 tools.map((t) =>
                   h(

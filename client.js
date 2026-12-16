@@ -5905,10 +5905,10 @@ var __dshPurgeDrill = (() => {
       });
       if (c.toolkitDir) setFolderPath(c.toolkitDir);
     };
-    const load = () => {
+    const load = (force) => {
       setBusy(true);
       setMsg(null);
-      api({ op: "platformConfigGet" }).then(
+      api({ op: "platformConfigGet", refresh: force === true }).then(
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
@@ -6001,6 +6001,11 @@ var __dshPurgeDrill = (() => {
     );
     const runtime = data && data.runtime || {};
     const adapt = data && data.adapt || {};
+    const parallels = adapt.parallels || {};
+    const kaliVm = adapt.parallelsKali || null;
+    const tooling = adapt.tooling || {};
+    const remote = tooling.remote || {};
+    const localState = data && data.tools && data.tools.local || {};
     const tools = data && data.tools && data.tools.items || [];
     const found = tools.filter((t) => t.path).length;
     const defaultToolkit = data && data.toolkitDir || "$DSH_HOME/redteam/toolkit";
@@ -6020,6 +6025,11 @@ var __dshPurgeDrill = (() => {
           )
         ),
         adapt.kali ? h2("span", { className: "rt-tag rt-tag-live" }, "Kali") : null,
+        kaliVm && kaliVm.confirmed ? h2(
+          "span",
+          { className: "rt-tag rt-tag-live" },
+          tooling.preferred === "parallels-kali" ? "Kali VM \u4F18\u5148" : "Kali VM"
+        ) : null,
         h2(
           "span",
           {
@@ -6035,7 +6045,11 @@ var __dshPurgeDrill = (() => {
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
-          { className: "rt-btn", disabled: busy, onClick: load },
+          {
+            className: "rt-btn",
+            disabled: busy,
+            onClick: () => load(true)
+          },
           busy ? "\u8BFB\u53D6\u4E2D\u2026" : "\u5237\u65B0"
         ),
         h2(
@@ -6065,6 +6079,54 @@ var __dshPurgeDrill = (() => {
           },
           adapt.message || "\u5747\u53EF\u9009\u586B\uFF1A\u7559\u7A7A\u5219\u7528\u9ED8\u8BA4\u8DEF\u5F84/\u81EA\u52A8\u67E5\u627E\u3002\u586B\u4E86\u7684\u8986\u76D6\u9ED8\u8BA4\u3002\u5BC6\u94A5\u7C7B\u53EA\u5728\u9700\u8981\u6D4B\u7ED8/\u53CD\u5F39\u65F6\u624D\u586B\u3002"
         ),
+        parallels && parallels.supported ? h2(
+          "div",
+          {
+            className: "rt-card",
+            style: { margin: "0 0 8px", fontSize: 12, lineHeight: 1.6 }
+          },
+          h2(
+            "div",
+            { style: { fontWeight: 600, marginBottom: 6 } },
+            "Parallels Kali \u865A\u62DF\u673A\uFF08\u81EA\u52A8\u53D1\u73B0\uFF09"
+          ),
+          kaliVm ? h2(
+            "div",
+            null,
+            h2(
+              "div",
+              null,
+              "\u5DF2\u53D1\u73B0\uFF1A" + kaliVm.name + (kaliVm.ip ? " \xB7 " + kaliVm.ip : "") + " \xB7 " + (kaliVm.confirmed ? "\u8FD0\u884C\u4E2D" : "\u79DF\u7EA6\u5F85\u786E\u8BA4")
+            ),
+            kaliVm.macs && kaliVm.macs.length ? h2(
+              "div",
+              {
+                className: "rt-mono",
+                style: { fontSize: 11 }
+              },
+              "MAC " + kaliVm.macs.join(", ") + (kaliVm.source ? " \xB7 \u6765\u6E90 " + kaliVm.source : "")
+            ) : null,
+            h2(
+              "div",
+              { style: { marginTop: 6 } },
+              "\u5DE5\u5177\u6765\u6E90\uFF1A" + (tooling.preferred === "parallels-kali" ? "Kali VM \u4F18\u5148" : "\u672C\u673A\u56DE\u9000") + " \xB7 \u5F53\u524D " + found + "/" + tools.length + (localState.found !== void 0 ? " \xB7 \u672C\u673A " + localState.found + "/" + tools.length : "")
+            ),
+            tooling.preferred === "parallels-kali" && remote.extraIds && remote.extraIds.length ? h2(
+              "div",
+              { style: { marginTop: 4, opacity: 0.85 } },
+              "\u53E6\u5DF2\u6302\u8F7D " + remote.extraIds.length + " \u4E2A impacket-* \u547D\u4EE4\uFF08\u5982 " + (remote.extraIds[0] || "impacket-psexec") + "\uFF09\uFF0C\u53EF\u76F4\u63A5\u5728 DSH \u4E2D\u8C03\u7528\u3002"
+            ) : null,
+            h2(
+              "div",
+              { style: { marginTop: 4, opacity: 0.85 } },
+              tooling.preferred === "parallels-kali" ? "\u5DF2\u76F4\u63A5\u4F7F\u7528 Kali \u5DE5\u5177\uFF1ADSH \u91CC\u6267\u884C nmap / nuclei / ffuf \u7B49\u4F1A\u7ECF SSH \u5305\u88C5\u5668\u843D\u5230\u865A\u62DF\u673A" + (remote.target ? "\uFF08" + remote.target + "\uFF09" : "") + "\u3002\u8F93\u5165\u6587\u4EF6\u8BF7\u5148\u7528 scp \u653E\u5230 Kali\u3002" : remote.ok ? "SSH \u5DF2\u8FDE\u901A\uFF0C\u4F46\u865A\u62DF\u673A\u5185\u672A\u63A2\u6D4B\u5230\u5DE5\u5177\uFF0C\u5F53\u524D\u56DE\u9000\u672C\u673A\u3002" : "SSH \u5DE5\u5177\u63A2\u6D4B\u4E0D\u53EF\u7528" + (remote.error ? "\uFF1A" + remote.error : "") + "\uFF0C\u5F53\u524D\u56DE\u9000\u672C\u673A\u3002"
+            )
+          ) : h2(
+            "div",
+            { style: { opacity: 0.85 } },
+            parallels.detail || "\u672A\u53D1\u73B0\u8FD0\u884C\u4E2D\u7684 Kali \u865A\u62DF\u673A\u3002"
+          )
+        ) : null,
         h2(
           "div",
           {
@@ -6282,7 +6344,7 @@ var __dshPurgeDrill = (() => {
                   marginBottom: 8
                 }
               },
-              "\u89E3\u6790\u987A\u5E8F\uFF1A\u672C\u8868\u7EDD\u5BF9\u8DEF\u5F84 \u2192 toolkitDir \u2192 binDirs \u2192 PATH\u3002\u7559\u7A7A\u5373\u8D70\u9ED8\u8BA4\u67E5\u627E\u3002"
+              "\u89E3\u6790\u987A\u5E8F\uFF1AParallels Kali \u865A\u62DF\u673A\uFF08SSH \u53EF\u7528\u65F6\u4F18\u5148\uFF09\u2192 \u672C\u8868\u7EDD\u5BF9\u8DEF\u5F84 \u2192 toolkitDir \u2192 binDirs \u2192 PATH\u3002\u7559\u7A7A\u5373\u8D70\u9ED8\u8BA4\u67E5\u627E\u3002"
             ),
             tools.map(
               (t) => h2(
