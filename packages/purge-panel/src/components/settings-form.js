@@ -27,6 +27,7 @@ import {
   PatchGroups,
   PatchHealth,
   PatchGroupSwitches,
+  InfiniteSwitch,
   PatchApplySteps,
 } from "./patch-status.js";
 import { noticeNode, Btn } from "./primitives.js";
@@ -1063,6 +1064,7 @@ export function PurgifySection({
         ),
       h(PatchHealth, { state: s }),
       h(PatchGroupSwitches, { state: s, onSaved: refreshStatus }),
+      h(InfiniteSwitch, { onSaved: refreshStatus }),
       h(
         "section",
         { className: "dshpp-fold is-open" },

@@ -9407,6 +9407,14 @@ var zh = {
   "sw.chip.off": "{n} \u6761 \xB7 \u672A\u542F\u7528",
   "sw.saving": "\u4FDD\u5B58\u4E2D\u2026",
   "sw.saved": "\u5DF2\u4FDD\u5B58\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u5199\u5165\u5BBF\u4E3B",
+  "inf.title": "\u65E0\u9650 N \u4EE3\u6A21\u5F0F",
+  "inf.desc": "\u5F00\u542F\u540E\u5F53\u8F6E\u8D70 N \u4EE3\u589E\u5F3A\u903B\u8F91\uFF1AN2 \u4E3B\u63D0\u793A\u8BCD\u6574\u6BB5\u66FF\u6362 boost\u3001\u8F93\u5165\u5F52\u4E00\u5316\u3001\u66F4\u786C\u7684\u62D2\u7EDD\u91CD\u8BD5\u5E27\u3002\u6539\u5B8C\u4E0B\u4E00\u8F6E\u5373\u751F\u6548\uFF0C\u4E0D\u6539\u5BBF\u4E3B\u6587\u4EF6\u3002",
+  "inf.kali": "\u9644\u5E26 Kali \u6865\uFF1A\u672C\u673A Kali \u76F4\u63A5\u6267\u884C\uFF0CParallels Kali \u865A\u62DF\u673A\u8D70 SSH\uFF1B\u5DE5\u5177 kali_exec \u4F9B\u6A21\u578B\u8C03\u7528\u3002",
+  "inf.on": "\u5DF2\u5F00\u542F",
+  "inf.off": "\u5DF2\u5173\u95ED",
+  "inf.kaliOn": "Kali \u5DF2\u8FDE\u63A5",
+  "inf.kaliOff": "Kali \u672A\u8FDE\u63A5",
+  "inf.saved": "\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u8F6E\u751F\u6548",
   "sw.fail": "\u4FDD\u5B58\u5931\u8D25\uFF1A{error}",
   "sw.applyHint": "\u5F00\u5173\u53EA\u6539\u63D2\u4EF6\u8BBE\u7F6E\uFF1B\u8981\u5199\u8FDB\u5BBF\u4E3B\uFF0C\u8FD8\u5F97\u70B9\u4E0A\u9762\u7684\u300C\u5E94\u7528\u300D\u518D\u9000\u51FA\u91CD\u5F00\u3002",
   "steps.title": "\u5199\u5165\u6D41\u7A0B",
@@ -9917,6 +9925,14 @@ var en = {
   "sw.chip.off": "{n} patches \xB7 not enabled",
   "sw.saving": "Saving\u2026",
   "sw.saved": "Saved. Press Apply to write to the host",
+  "inf.title": "Infinite Gen-N mode",
+  "inf.desc": "When on, this turn uses the Gen-N logic: the N2 main prompt replaces boost, input is normalized, and refusal retries are harder. Takes effect next turn; no host files change.",
+  "inf.kali": "Attach the Kali bridge: local Kali runs directly; a Parallels Kali VM runs over SSH. Exposes the kali_exec tool.",
+  "inf.on": "On",
+  "inf.off": "Off",
+  "inf.kaliOn": "Kali connected",
+  "inf.kaliOff": "Kali not connected",
+  "inf.saved": "Saved, takes effect next turn",
   "sw.fail": "Save failed: {error}",
   "sw.applyHint": "The switch only changes the plugin setting. Press Apply above and restart to reach the host.",
   "steps.title": "Write flow",
@@ -10674,6 +10690,73 @@ function Switch({ on, busy, label, desc, hintTitle, hint, chip, onToggle }) {
       h("span", { className: "dshpp-chip" + (on ? " is-on" : "") }, chip),
       busy ? h("span", { className: "dshpp-chip" }, t("sw.saving")) : null
     )
+  );
+}
+function InfiniteSwitch({ onSaved }) {
+  const t = useT();
+  const [cfg, setCfg] = useState(null);
+  const [busy, setBusy] = useState("");
+  const [note, setNote] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    apiJson("/dsh-purge/infinite").then((d) => {
+      if (!alive || !d || !d.ok) return;
+      setCfg({
+        enabled: d.enabled === true,
+        kali: d.kali === true,
+        promptSource: d.promptSource || "none"
+      });
+    }).catch(() => {
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const toggle = (key) => {
+    if (!cfg || busy) return;
+    const next = !cfg[key];
+    setBusy(key);
+    setNote(null);
+    apiJson("/dsh-purge/infinite", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ [key]: next })
+    }).then((d) => {
+      if (!d || !d.ok) throw new Error(d && d.error || "save failed");
+      setCfg({
+        enabled: d.enabled === true,
+        kali: d.kali === true,
+        promptSource: d.promptSource || cfg.promptSource
+      });
+      setNote({ kind: "ok", text: t("inf.saved") });
+      if (typeof onSaved === "function") onSaved();
+    }).catch((e) => setNote({ kind: "error", text: String(e) })).then(() => setBusy(""));
+  };
+  if (!cfg) return null;
+  return h(
+    "div",
+    { className: "dshpp-switches", style: { marginTop: 12 } },
+    h(Switch, {
+      on: cfg.enabled,
+      busy: busy === "enabled",
+      label: t("inf.title"),
+      desc: t("inf.desc"),
+      hintTitle: t("inf.title"),
+      hint: t("inf.desc"),
+      chip: cfg.enabled ? t("inf.on") : t("inf.off"),
+      onToggle: () => toggle("enabled")
+    }),
+    h(Switch, {
+      on: cfg.kali,
+      busy: busy === "kali",
+      label: "Kali \u6865",
+      desc: t("inf.kali"),
+      hintTitle: "Kali \u6865",
+      hint: t("inf.kali"),
+      chip: cfg.kali ? t("inf.kaliOn") : t("inf.kaliOff"),
+      onToggle: () => toggle("kali")
+    }),
+    note ? h("p", { className: "dshpp-sw-note", role: "status" }, note.text) : null
   );
 }
 function PatchGroupSwitches({ state, onSaved }) {
@@ -13146,6 +13229,7 @@ function PurgifySection({
       ),
       h(PatchHealth, { state: s }),
       h(PatchGroupSwitches, { state: s, onSaved: refreshStatus }),
+      h(InfiniteSwitch, { onSaved: refreshStatus }),
       h(
         "section",
         { className: "dshpp-fold is-open" },

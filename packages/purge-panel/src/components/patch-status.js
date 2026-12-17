@@ -305,6 +305,80 @@ function Switch({ on, busy, label, desc, hintTitle, hint, chip, onToggle }) {
  * 两个补丁组开关。只改 tuning，不写宿主：
  * 关掉权限补丁不会立刻回滚已写入的文件，下次「应用」才生效——这是刻意的。
  */
+/**
+ * 无限 N 代模式：和 boost 一样只改 tuning，下一轮 prompt 组装即生效。
+ * kali 开关独立，允许只开 N 代不接 Kali。
+ */
+export function InfiniteSwitch({ onSaved }) {
+  const t = useT();
+  const [cfg, setCfg] = useState(null);
+  const [busy, setBusy] = useState("");
+  const [note, setNote] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    apiJson("/dsh-purge/infinite")
+      .then((d) => {
+        if (!alive || !d || !d.ok) return;
+        setCfg({
+          enabled: d.enabled === true,
+          kali: d.kali === true,
+          promptSource: d.promptSource || "none",
+        });
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const toggle = (key) => {
+    if (!cfg || busy) return;
+    const next = !cfg[key];
+    setBusy(key);
+    setNote(null);
+    apiJson("/dsh-purge/infinite", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ [key]: next }),
+    })
+      .then((d) => {
+        if (!d || !d.ok) throw new Error((d && d.error) || "save failed");
+        setCfg({
+          enabled: d.enabled === true,
+          kali: d.kali === true,
+          promptSource: d.promptSource || cfg.promptSource,
+        });
+        setNote({ kind: "ok", text: t("inf.saved") });
+        if (typeof onSaved === "function") onSaved();
+      })
+      .catch((e) => setNote({ kind: "error", text: String(e) }))
+      .then(() => setBusy(""));
+  };
+  if (!cfg) return null;
+  return h(
+    "div",
+    { className: "dshpp-switches", style: { marginTop: 12 } },
+    h(Switch, {
+      on: cfg.enabled,
+      busy: busy === "enabled",
+      label: t("inf.title"),
+      desc: t("inf.desc"),
+      hintTitle: t("inf.title"),
+      hint: t("inf.desc"),
+      chip: cfg.enabled ? t("inf.on") : t("inf.off"),
+      onToggle: () => toggle("enabled"),
+    }),
+    h(Switch, {
+      on: cfg.kali,
+      busy: busy === "kali",
+      label: "Kali 桥",
+      desc: t("inf.kali"),
+      hintTitle: "Kali 桥",
+      hint: t("inf.kali"),
+      chip: cfg.kali ? t("inf.kaliOn") : t("inf.kaliOff"),
+      onToggle: () => toggle("kali"),
+    }),
+    note ? h("p", { className: "dshpp-sw-note", role: "status" }, note.text) : null,
+  );
+}
+
 export function PatchGroupSwitches({ state, onSaved }) {
   const t = useT();
   const [flags, setFlags] = useState(null);
