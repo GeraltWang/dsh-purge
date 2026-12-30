@@ -1507,11 +1507,22 @@ export function PurgifySection({
     ),
     h(
       "div",
-      { hidden: page !== "prompt" },
+      { hidden: page !== "prompt", className: "dshpp-card" },
       h(
         "div",
-        { className: "dshpp-sub" },
-        h("h4", null, t("override.title")),
+        { className: "dshpp-card-head" },
+        h(
+          "div",
+          { className: "dshpp-card-title-wrap" },
+          h("h3", null, t("override.title")),
+          h(
+            "p",
+            { className: "dshpp-muted" },
+            overrideLoaded
+              ? `主注入正文（prompt-inject.md）· ${override.length} 字符`
+              : "正在读取提示词…",
+          ),
+        ),
         h(
           "div",
           { className: "dshpp-row", style: { margin: 0 } },
@@ -1537,7 +1548,7 @@ export function PurgifySection({
         ),
       ),
       h("textarea", {
-        className: "dshpp-area",
+        className: "dshpp-area dshpp-area-main",
         ref: promptAreaRef,
         "aria-label": t("panel.content"),
         disabled: !overrideLoaded,
@@ -1567,11 +1578,16 @@ export function PurgifySection({
     ),
     h(
       "div",
-      { hidden: page !== "more" },
+      { hidden: page !== "more", className: "dshpp-card" },
       h(
         "div",
-        { className: "dshpp-sub" },
-        h("h4", null, t("own.title")),
+        { className: "dshpp-card-head" },
+        h(
+          "div",
+          { className: "dshpp-card-title-wrap" },
+          h("h3", null, t("own.title")),
+          h("p", { className: "dshpp-muted" }, t("own.hint")),
+        ),
         h(
           "div",
           { className: "dshpp-row", style: { margin: 0 } },
@@ -1598,20 +1614,7 @@ export function PurgifySection({
         },
         spellCheck: false,
         rows: 4,
-        style: { minHeight: 96 },
       }),
-      h(
-        "p",
-        {
-          className: "dshpp-hint",
-          style: {
-            margin: "8px 0 0",
-            color: "var(--dshpp-mute)",
-            fontSize: 12,
-          },
-        },
-        t("own.hint"),
-      ),
       noticeNode(notice),
     ),
   );

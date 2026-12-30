@@ -10,6 +10,7 @@ import {
 } from "../shared/locale.js";
 import { PresetSettings } from "./preset-settings.js";
 import { InjectSettings } from "./inject-settings.js";
+import { EnhanceModulesSection } from "./enhance-modules.js";
 import { Btn, HelpTip } from "./primitives.js";
 import {
   plainWebLayout,
@@ -442,6 +443,7 @@ export function PurgePage() {
       h(
         "div",
         { hidden: tab !== "prompt", className: "dshpp-sec" },
+        visited.prompt ? h(EnhanceModulesSection) : null,
         visited.prompt
           ? h(PurgifySection, { page: "prompt", community: __COMMUNITY__ })
           : null,

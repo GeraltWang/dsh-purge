@@ -10,6 +10,7 @@ import { logAudit, readAudit } from "../lib/audit.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { installPreset, presetStatus } from "../lib/presets.js";
 import { readBoost, writeBoost } from "../lib/boost.js";
+import { listEnhanceModules, setEnhanceModules } from "../lib/enhance-modules.js";
 import { readThinkingEffort, readTuning, writeThinkingEffort, writeTuning } from "../lib/tuning.js";
 import { createProbe, readProbe } from "../lib/probe.js";
 const rawArgs = process.argv.slice(2);
@@ -292,6 +293,35 @@ if (LEGACY[op]) {
       reasons, actions,
       note: "只诊断本机配置/加载/拒答恢复；若自检正常且救援已开仍零交付，请记录 provider、model、是否空回复或接口错误，不能归因于提示词未生效。",
     };
+  } else if (op === "enhance") {
+    const sub = (argument || "list").toLowerCase();
+    const ids = rawArgs.slice(2).filter((x) => x && !x.startsWith("--"));
+    const summarize = (state) => ({
+      ok: true,
+      enabled: state.enabled,
+      budget: state.budget,
+      modules: rawArgs.includes("--full")
+        ? state.modules
+        : state.modules.map(({ content: _content, ...rest }) => rest),
+    });
+    if (sub === "list") {
+      result = summarize(listEnhanceModules(home));
+    } else if (sub === "reset") {
+      result = summarize(setEnhanceModules({ enabled: [] }, home));
+    } else if (sub === "enable" || sub === "disable") {
+      if (!ids.length) throw Error(`用法：purge-community enhance ${sub} <id...>`);
+      const cur = listEnhanceModules(home);
+      const known = new Set(cur.modules.map((m) => m.id));
+      for (const id of ids) {
+        if (!known.has(id)) throw Error(`未知的增强模块 ID: ${id}`);
+      }
+      const next = sub === "enable"
+        ? [...cur.enabled, ...ids.filter((id) => !cur.enabled.includes(id))]
+        : cur.enabled.filter((id) => !ids.includes(id));
+      result = summarize(setEnhanceModules({ enabled: next }, home));
+    } else {
+      throw Error("用法：purge-community enhance [list [--full] | enable <id...> | disable <id...> | reset]");
+    }
   } else if (op === "selfcheck" || op === "check-bypass") {
     // The extracted installer runs migrate before runtime dependencies are installed.
     const { selfCheck } = await import("../lib/selfcheck.js");
@@ -375,7 +405,7 @@ if (LEGACY[op]) {
     });
   } else
     throw Error(
-      "用法：purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <备份ID> | migrate <tgz> | apply | revert | uninstall | edit",
+      "用法：purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | enhance [list|enable|disable|reset] | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <备份ID> | migrate <tgz> | apply | revert | uninstall | edit",
     );
   console.log(JSON.stringify(result, null, 2));
 } catch (e) {

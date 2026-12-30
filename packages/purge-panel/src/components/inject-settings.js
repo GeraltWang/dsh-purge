@@ -3,7 +3,7 @@ import { useT } from "../shared/locale.js";
 import { apiJson } from "../api/client.js";
 import { noticeNode } from "./primitives.js";
 
-const LAYERS = ["main", "boost", "protocol"];
+const LAYERS = ["main", "boost", "protocol", "enhance"];
 
 // 逗号或换行分隔的文本 -> 字符串数组
 function parseList(text) {
@@ -19,8 +19,10 @@ function listText(list) {
 
 // 把服务端返回的 config 写进表单状态
 function applyConfig(cfg, setters) {
+  const presets = listText(cfg.excludePresets);
   const sessions = listText(cfg.excludeSessions);
   setters.setEnabled(cfg.enabled !== false);
+  setters.setPresetsText(presets);
   setters.setSessionsText(sessions);
   setters.setInvalidModels(cfg.includeModels === null);
   setters.setRoutes({
@@ -35,9 +37,11 @@ function applyConfig(cfg, setters) {
           main: cfg.layers.main !== false,
           boost: cfg.layers.boost !== false,
           protocol: cfg.layers.protocol !== false,
+          enhance: cfg.layers.enhance !== false,
         }
-      : { main: true, boost: true, protocol: true },
+      : { main: true, boost: true, protocol: true, enhance: true },
   );
+  setters.lastSavedPresets.current = presets;
   setters.lastSavedSessions.current = sessions;
 }
 
@@ -53,6 +57,7 @@ export function InjectSettings() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState({ kind: "idle", text: "" });
   const [enabled, setEnabled] = useState(false);
+  const [presetsText, setPresetsText] = useState("");
   const [sessionsText, setSessionsText] = useState("");
   const [invalidModels, setInvalidModels] = useState(false);
   const [routes, setRoutes] = useState({});
@@ -60,20 +65,24 @@ export function InjectSettings() {
     main: true,
     boost: true,
     protocol: true,
+    enhance: true,
   });
   const [layered, setLayered] = useState(false);
   const [attempt, setAttempt] = useState(0);
   // 记录上次成功写入的列表值，避免失焦时无变化也触发 Loader 协调。
+  const lastSavedPresets = useRef("");
   const lastSavedSessions = useRef("");
   const revision = useRef();
 
   const setters = {
     setEnabled,
+    setPresetsText,
     setSessionsText,
     setRoutes,
     setInvalidModels,
     setLayers,
     setLayered,
+    lastSavedPresets,
     lastSavedSessions,
   };
 
@@ -218,6 +227,25 @@ export function InjectSettings() {
     ),
 
     h("p", { className: "dshpp-hint" }, t("page.selectScope")),
+    h("h4", { style: { margin: "14px 0 6px" } }, t("inject.presets")),
+    h(
+      "p",
+      { style: { opacity: 0.75, margin: "0 0 6px", fontSize: "0.9em" } },
+      t("inject.presetsHint"),
+    ),
+    h("textarea", {
+      className: "dshpp-textarea",
+      rows: 2,
+      value: presetsText,
+      disabled,
+      placeholder: "roleplay, minimal",
+      onChange: (e) => setPresetsText(e.target.value),
+      onBlur: () => {
+        const next = parseList(presetsText);
+        if (listText(next) !== lastSavedPresets.current)
+          save({ excludePresets: next });
+      },
+    }),
     h("h4", { style: { margin: "14px 0 6px" } }, t("inject.sessions")),
     h(
       "p",
