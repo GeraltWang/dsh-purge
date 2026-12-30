@@ -17,12 +17,12 @@ test("the panel describes the remote host or its explicit platform mode", () => 
 test("the real backend reports the current OS and honors existing explicit modes", t => {
   const root = mkdtempSync(join(tmpdir(), "platform-display-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const summary = platformSummary(root);
+  const summary = platformSummary(root, { applyPath: false, parallels: { remote: false } });
   assert.equal(summary.runtime.nodePlatform, process.platform);
   assert.equal(summary.runtime.effective, platformDisplay(process.platform, "auto"));
   if (process.platform === "darwin") assert.match(summary.hint, /macOS/);
   for (const platform of ["windows", "linux"]) {
     savePlatformConfig({ platform }, root);
-    assert.equal(platformSummary(root).runtime.effective, platform);
+    assert.equal(platformSummary(root, { applyPath: false, parallels: { remote: false } }).runtime.effective, platform);
   }
 });
