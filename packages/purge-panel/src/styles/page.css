@@ -1635,8 +1635,7 @@ label.dshpp-scope-row {
 .dshpp-scope-dialog .dshpp-scope-actions {
   justify-content: flex-end;
   margin-top: 20px;
-}
-/* ── 布局收口与模块化增强 UI（1.8.x） ──────────────────────── */
+}/* ── 布局收口与模块化增强 UI（1.8.x） ──────────────────────── */
 .dshpp-page-shell {
   width: 100%;
   max-width: 980px;

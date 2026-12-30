@@ -32,6 +32,7 @@ import {
   PatchHealth,
   StatusHeadline,
   PatchGroupSwitches,
+  InfiniteSwitch,
   PatchApplySteps,
 } from "./patch-status.js";
 import { noticeNode, Btn } from "./primitives.js";
@@ -1372,6 +1373,10 @@ export function PurgifySection({
         readSettings &&
         !scoped &&
         h(HooksDenySection, { onSaved: refreshStatus }),
+
+      page === "status" &&
+        !limited &&
+        h(InfiniteSwitch, { onSaved: refreshStatus }),
 
       page === "status" &&
         h(

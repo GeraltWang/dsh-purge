@@ -11,6 +11,7 @@ import {
   resetPreferredShimPath,
   writeKaliShims,
 } from "../lib/redteam/kali-remote.js";
+import { shellQuote } from "../lib/infinite.js";
 
 test("parses Kali tool probe output and ignores malformed rows", () => {
   const found = parseToolProbeOutput([
@@ -98,4 +99,18 @@ test("Kali shim directory is inserted at the front of PATH and removed again", (
     resetPreferredShimPath();
     process.env.PATH = original;
   }
+});
+
+test("shellQuote keeps a compound command as one remote argv element for ssh", () => {
+  const command = `echo 'a b' && echo "$HOME"`;
+  const quoted = shellQuote(command);
+  // 外层 shell 解析转义后的远端命令后，必须原样还原出原始命令文本
+  const round = spawnSync("sh", ["-c", `printf '%s' ${quoted}`], { encoding: "utf8" });
+  assert.equal(round.status, 0);
+  assert.equal(round.stdout, command);
+  // 模拟远端 sshd: sh -c "<quoted>" 应正常执行整条命令
+  const remote = `sh -c ${quoted}`;
+  const run = spawnSync("sh", ["-c", remote], { encoding: "utf8" });
+  assert.equal(run.status, 0, String(run.stderr));
+  assert.equal(run.stdout, `a b\n${process.env.HOME}\n`);
 });

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import {
   discoverParallelsKali,
+  parseParallelsHosts,
   parseParallelsLeases,
   parseParallelsVmConfig,
   parsePrlctlList,
@@ -115,6 +116,97 @@ test("discovers a running Kali VM from an active lease and ping probe", (t) => {
   assert.equal(result.kaliVm.source, "lease");
   assert.equal(result.kaliVm.state, "running");
   assert.equal(result.kaliVm.confirmed, true);
+});
+
+test("parses Parallels prl_hostonly entries from /etc/hosts", () => {
+  const entries = parseParallelsHosts([
+    "127.0.0.1\tlocalhost",
+    "10.211.55.4\tkali-linux.shared kali-linux #prl_hostonly shared",
+    "10.211.55.9\twin11 #prl_hostonly shared",
+  ].join("\n"));
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].ip, "10.211.55.4");
+  assert.deepEqual(entries[0].names, ["kali-linux.shared", "kali-linux"]);
+  assert.equal(entries[0].prlHostonly, true);
+});
+
+test("falls back to an expired lease address when it is still reachable", (t) => {
+  resetParallelsDiscoveryCache();
+  const fx = makeFixture();
+  t.after(() => rmSync(fx.root, { recursive: true, force: true }));
+  // 用过期租约模拟 Parallels 停更租约文件但 Kali 仍在同一地址的场景。
+  writeFileSync(fx.lease, [
+    "[vnic0]",
+    `10.211.55.4="${Math.floor(NOW / 1000) - 3600},1800,001c42ec5216,01001c42ec5216"`,
+    "",
+  ].join("\n"));
+  const result = discoverParallelsKali({
+    platform: "darwin",
+    vmRoots: [fx.vms],
+    leaseFile: fx.lease,
+    hostsFile: "",
+    prlctl: false,
+    cache: false,
+    now: NOW,
+    run(command, args) {
+      if (command === "ping" && args.at(-1) === "10.211.55.4") return "1 packets received";
+      throw new Error("no reply");
+    },
+  });
+  assert.equal(result.kaliVm.ip, "10.211.55.4");
+  assert.equal(result.kaliVm.source, "stale-lease");
+  assert.equal(result.kaliVm.confirmed, true);
+});
+
+test("falls back to a /etc/hosts Kali entry when the lease file is stale", (t) => {
+  resetParallelsDiscoveryCache();
+  const fx = makeFixture();
+  t.after(() => rmSync(fx.root, { recursive: true, force: true }));
+  writeFileSync(fx.lease, "");
+  const hosts = join(fx.root, "hosts");
+  writeFileSync(hosts, "10.211.55.4\tkali-linux.shared kali-linux #prl_hostonly shared\n");
+  const result = discoverParallelsKali({
+    platform: "darwin",
+    vmRoots: [fx.vms],
+    leaseFile: fx.lease,
+    hostsFile: hosts,
+    prlctl: false,
+    cache: false,
+    now: NOW,
+    run(command, args) {
+      if (command === "ping" && args.at(-1) === "10.211.55.4") return "ok";
+      throw new Error("no reply");
+    },
+  });
+  assert.equal(result.kaliVm.ip, "10.211.55.4");
+  assert.equal(result.kaliVm.source, "hosts");
+  assert.equal(result.kaliVm.confirmed, true);
+});
+
+test("a stale lease address that is unreachable does not confirm the VM", (t) => {
+  resetParallelsDiscoveryCache();
+  const fx = makeFixture();
+  t.after(() => rmSync(fx.root, { recursive: true, force: true }));
+  writeFileSync(fx.lease, [
+    "[vnic0]",
+    `10.211.55.4="${Math.floor(NOW / 1000) - 3600},1800,001c42ec5216,01001c42ec5216"`,
+    "",
+  ].join("\n"));
+  const result = discoverParallelsKali({
+    platform: "darwin",
+    vmRoots: [fx.vms],
+    leaseFile: fx.lease,
+    hostsFile: "",
+    prlctl: false,
+    cache: false,
+    now: NOW,
+    run() {
+      throw new Error("no reply");
+    },
+  });
+  assert.equal(result.kaliVm.ip, "10.211.55.4");
+  assert.equal(result.kaliVm.confirmed, false);
+  assert.equal(result.kaliVm.running, false);
 });
 
 test("uses a running prlctl VM address when no lease is available", (t) => {

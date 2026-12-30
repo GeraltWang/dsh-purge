@@ -44,6 +44,7 @@
 | `purge-community host-status` | 只读磁盘布局与当前服务入口证据，不退出/换包/重启 | 0，须检查 state |
 | `purge-community diagnose [--json]` / `reanchor list\|show\|apply <id> [--index n] [--lines a-b] [--yes]\|clear <id>` | 锚点漂移诊断（含行号 + 片段）/ 半自动重锚 | 0 |
 | `purge-community probe [new]` / `audit [--limit n]` / `boost [on\|off]` / `preset [status\|install [--force]]` | 运行时探针 / 最近动作记录 / 强化段开关 / `unrestricted` 预设落盘 | 0 |
+| `purge-community infinite [on\|off\|kali on\|off\|kali-target\|status]` | 无限 N 代模式开关：开启后 N2 主提示词替换 boost、输入归一化 + 更硬重试帧；`kali` 附带 Kali 桥 | 0 |
 | `purge-community usage` / `prune` / `backup` / `rollback <id>` / `apply` / `revert` / `uninstall` / `edit` | 备份占用 / 清理+GC / 快照 / 回滚插件 / 原版能力（转发 `dsh-purge`） | 0（`apply` 家族透传） |
 | `purge-community thinking status\|off\|low\|high\|max` | 只改桌面 profile 的**新会话默认推理档**，不自动改默认值，不改当前对话；`off` 写成带引号字符串 | 0；未找到 profile 为 1 |
 | `purge-community retry rescue status\|on\|off` | 开关 Opt-in 的拒答救援：首次请求不变，仅拒答后改用 `off` 且移除工具返回纯文本；默认关闭 | 0 |

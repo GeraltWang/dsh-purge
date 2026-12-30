@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { installPreset, presetStatus } from "../lib/presets.js";
 import { readBoost, writeBoost } from "../lib/boost.js";
 import { listEnhanceModules, setEnhanceModules } from "../lib/enhance-modules.js";
+import { describeInfinite, resolveKaliTarget, kaliHint, writeInfinite, writeInfiniteKali } from "../lib/infinite.js";
 import { readThinkingEffort, readTuning, writeThinkingEffort, writeTuning } from "../lib/tuning.js";
 import { createProbe, readProbe } from "../lib/probe.js";
 const rawArgs = process.argv.slice(2);
@@ -293,6 +294,27 @@ if (LEGACY[op]) {
       reasons, actions,
       note: "只诊断本机配置/加载/拒答恢复；若自检正常且救援已开仍零交付，请记录 provider、model、是否空回复或接口错误，不能归因于提示词未生效。",
     };
+  } else if (op === "infinite") {
+    const sub = (argument || "status").toLowerCase();
+    if (sub === "on" || sub === "off") {
+      result = { ok: true, enabled: writeInfinite(sub === "on"), ...describeInfinite() };
+    } else if (sub === "kali") {
+      const mode = (argument2 || "status").toLowerCase();
+      if (mode === "on" || mode === "off") {
+        const kali = writeInfiniteKali(mode === "on");
+        const target = kali ? resolveKaliTarget() : { active: false, kind: "off" };
+        result = { ok: true, kali, kaliTarget: target, kaliHint: kaliHint(target) };
+      } else {
+        result = describeInfinite();
+      }
+    } else if (sub === "kali-target" || sub === "kali-status") {
+      const target = resolveKaliTarget();
+      result = { ok: true, kaliTarget: target, kaliHint: kaliHint(target) };
+    } else if (sub === "status" || !argument) {
+      result = { ok: true, ...describeInfinite() };
+    } else {
+      throw Error("用法：purge-community infinite on|off | infinite kali on|off | infinite kali-target | infinite status");
+    }
   } else if (op === "enhance") {
     const sub = (argument || "list").toLowerCase();
     const ids = rawArgs.slice(2).filter((x) => x && !x.startsWith("--"));
